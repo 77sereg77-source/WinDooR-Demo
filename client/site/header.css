@@ -1,0 +1,578 @@
+/* ===== Fixed site header ===== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.hero .site-header-on-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Logo (left): SVG frame + text */
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  transition: opacity 0.3s ease;
+}
+
+.header-logo:hover {
+  opacity: 0.9;
+}
+
+.header-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #e8b923;
+}
+
+.header-logo-frame svg {
+  width: 100%;
+  height: 100%;
+}
+
+.header-logo-text {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* Burger */
+.header-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.header-burger:hover {
+  opacity: 0.85;
+}
+
+.burger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.site-header .header-burger[aria-expanded="true"] .burger-line:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.site-header .header-burger[aria-expanded="true"] .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header .header-burger[aria-expanded="true"] .burger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Projects / Portfolio icon (stack of papers) */
+.header-projects {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.header-projects:hover {
+  color: #e8b923;
+  opacity: 0.95;
+}
+
+.header-projects-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Contacts (right) */
+.header-contacts {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-contact {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.header-contact:hover {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .header-contact {
+    font-size: 0.8rem;
+  }
+}
+
+/* ===== Fullscreen menu overlay (100% как на макете) ===== */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #2a2a2a;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.4s ease, opacity 0.4s ease;
+}
+
+.menu-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.menu-overlay-inner {
+  width: 100%;
+  max-width: 600px;
+  padding: 3rem 2rem;
+}
+
+.menu-nav {
+  display: block;
+}
+
+.menu-nav .menu-phone {
+  margin-top: 1.5rem;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list li {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-link {
+  display: block;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.menu-link:hover {
+  color: #fff;
+}
+
+.menu-privacy {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+  text-transform: none;
+}
+
+.menu-copy {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* Правая колонка: сервис, флаги, телефон, адреса, email, соцсети */
+.menu-service-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.menu-service-links a {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.menu-service-links a:hover {
+  text-decoration: underline;
+}
+
+.menu-flags {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  justify-content: flex-end;
+}
+
+.menu-flag {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.menu-phone {
+  display: block;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.menu-phone:hover {
+  text-decoration: underline;
+}
+
+.menu-address {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.menu-address strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #fff;
+}
+
+.menu-email {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.menu-email:hover {
+  color: #fff;
+}
+
+.menu-social {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.menu-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: #fff;
+  color: #2a2a2a;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.menu-social-link:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #2a2a2a;
+}
+
+.menu-overlay .menu-list li {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.menu-overlay.is-open .menu-list li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+}
+
+/* ===== Products overlay (переход Products как на макете) ===== */
+.products-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: #1a1a1a;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.4s ease, opacity 0.4s ease;
+}
+
+.products-overlay.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.products-overlay-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  gap: 4rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.products-nav-left {
+  flex: 0 0 auto;
+}
+
+.products-nav-right {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.products-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.products-back:hover {
+  color: #fff;
+  opacity: 0.95;
+}
+
+.products-back svg {
+  flex-shrink: 0;
+}
+
+.products-categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.products-categories li {
+  margin: 0;
+  padding: 0;
+}
+
+.products-cat-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.products-cat-link:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.products-cat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.products-cat-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.products-privacy {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: underline;
+}
+
+.products-copy {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.products-service-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.products-service-links a {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.products-flags {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  justify-content: flex-end;
+}
+
+.products-flag {
+  font-size: 1.25rem;
+}
+
+.products-phone {
+  display: block;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+}
+
+.products-address {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.products-address strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #fff;
+}
+
+.products-email {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
+  margin-bottom: 1.5rem;
+}
+
+.products-social {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.products-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1a1a;
+  transition: background 0.2s;
+}
+
+.products-social-link:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .products-overlay-inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .products-nav-right {
+    text-align: right;
+  }
+  .products-flags,
+  .products-social {
+    justify-content: flex-end;
+  }
+}

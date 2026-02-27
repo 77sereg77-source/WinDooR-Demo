@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: windoor-pg
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-windoor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-windoor}
+      POSTGRES_DB: ${POSTGRES_DB:-windoor}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-windoor} -d ${POSTGRES_DB:-windoor}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: windoor-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-windoor}:${POSTGRES_PASSWORD:-windoor}@postgres:5432/${POSTGRES_DB:-windoor}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_COOKIE_NAME: ${JWT_COOKIE_NAME:-windoor_admin_token}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      UPLOAD_DIR: uploads
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - server_uploads:/app/uploads
+
+volumes:
+  pgdata:
+  server_uploads:

@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Uploads (local: project root / server)
+uploads/
+
+# Prisma
+server/prisma/migrations/*_migration_lock.toml
+
+# OS / IDE
+.DS_Store
+*.log
+.idea/
+.vscode/

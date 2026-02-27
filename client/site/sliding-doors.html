@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliding and Folding Doors | WinDooR PL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100;200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="header.css">
+</head>
+<body>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <header class="site-header site-header-scrolled" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="header-logo">
+          <span class="header-logo-frame" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+          <span class="header-logo-text">WinDooR PL</span>
+        </a>
+        <button type="button" class="header-burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+        <a href="#" class="header-projects" id="openProductsBtn" aria-label="Products">
+          <svg class="header-projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>
+          </svg>
+        </a>
+      </div>
+      <div class="header-contacts">
+        <a href="tel:+421777777777" class="header-contact">+421 777 777 777</a>
+        <a href="mailto:info@windoorpl.com" class="header-contact">INFO@WINDOORPL.COM</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-overlay-inner">
+      <nav class="menu-nav menu-nav-left">
+        <ul class="menu-list" id="menuList">
+          <li><a href="how-we-working.html" class="menu-link">How are we working</a></li>
+          <li><a href="#" class="menu-link" data-open="products">Products</a></li>
+          <li><a href="partners.html" class="menu-link">Partners</a></li>
+          <li><a href="about-us.html" class="menu-link">About Us</a></li>
+          <li><a href="shipping-and-payment.html" class="menu-link">Shipping and payment</a></li>
+          <li><a href="index.html#contact" class="menu-link">Contact</a></li>
+        </ul>
+        <a href="index.html#privacy" class="menu-privacy">Privacy Policy</a>
+        <p class="menu-copy">WinDooR PL 2026</p>
+      </nav>
+      <div class="menu-nav menu-nav-right">
+        <div class="menu-service-links">
+          <a href="shipping-and-payment.html">Shipping and payment</a>
+          <a href="#">Installation</a>
+          <a href="#">Warranty and service</a>
+        </div>
+        <div class="menu-flags" aria-hidden="true">
+          <span class="menu-flag" title="English">🇺🇸</span>
+          <span class="menu-flag" title="Slovakia">🇸🇰</span>
+        </div>
+        <a href="tel:+380995477147" class="menu-phone">+380 99 547 71 47</a>
+        <a href="mailto:sales@windoorpl.com" class="menu-email">SALES@WINDOORPL.COM</a>
+        <div class="menu-social">
+          <a href="#" class="menu-social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" class="menu-social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          <a href="#" class="menu-social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-overlay" id="productsOverlay" aria-hidden="true">
+    <div class="products-overlay-inner">
+      <div class="products-nav products-nav-left">
+        <button type="button" class="products-back" id="productsBack" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Back</span>
+        </button>
+        <ul class="products-categories" id="productsCategories">
+          <li><a href="windows.html" class="products-cat-link products-cat-link-windows"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg></span>Aluminum Windows</a></li>
+          <li><a href="doors.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg></span>Aluminum Doors</a></li>
+          <li><a href="sliding-doors.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="8" height="16"/><rect x="14" y="4" width="8" height="16"/><path d="M10 8h4M10 12h4M10 16h4"/></svg></span>Sliding and Folding Doors</a></li>
+          <li><a href="curtain-walls.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z"/><path d="M3 8h18M3 13h18M3 18h18M8 3v18M13 3v18M18 3v18"/></svg></span>Curtain Walls</a></li>
+          <li><a href="pergolas.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18V6l8-3 8 3v12M4 18h16M12 3v15"/></svg></span>Pergolas</a></li>
+          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="6" height="6"/><rect x="13" y="13" width="6" height="6"/><path d="M11 11h2v2h-2z"/></svg></span>Complementary Systems</a></li>
+          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="M8 6v12M16 6v12"/></svg></span>Partitions</a></li>
+          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h2v8H4zM10 8h2v8h-2zM16 8h2v8h-2zM7 8v8M13 8v8"/></svg></span>Railings and Fences</a></li>
+          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h4v4H3zM10 6h4v4h-4zM17 6h4v4h-4zM3 14h4v4H3zM10 14h4v4h-4zM17 14h4v4h-4z"/></svg></span>Wall Cladding Systems</a></li>
+        </ul>
+        <a href="index.html#privacy" class="products-privacy">Privacy Policy</a>
+        <p class="products-copy">WinDooR PL 2026</p>
+      </div>
+      <div class="products-nav products-nav-right">
+        <div class="products-service-links">
+          <a href="shipping-and-payment.html">Shipping and payment</a>
+          <a href="#">Installation</a>
+          <a href="#">Warranty and service</a>
+        </div>
+        <div class="products-flags" aria-hidden="true">
+          <span class="products-flag" title="English">🇺🇸</span>
+          <span class="products-flag" title="Poland">🇵🇱</span>
+        </div>
+        <a href="tel:+380995477147" class="products-phone">+380 99 547 71 47</a>
+        <a href="mailto:sales@windoorpl.com" class="products-email">SALES@WINDOORPL.COM</a>
+        <div class="products-social">
+          <a href="#" class="products-social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" class="products-social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+          <a href="#" class="products-social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="windows-section" id="sliding-doors">
+    <div class="windows-hero" style="--windows-bg: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920')">
+      <div class="windows-hero-bg" aria-hidden="true"></div>
+      <div class="windows-hero-overlay" aria-hidden="true"></div>
+      <div class="windows-hero-content">
+        <h1 class="windows-title">Sliding and Folding Doors</h1>
+        <p class="windows-breadcrumb">HOME / PRODUCTS / SLIDING AND FOLDING DOORS</p>
+        <p class="windows-intro">WinDooR offers premium sliding and folding door systems that seamlessly connect indoor and outdoor spaces. Our systems combine large glass panels with slim aluminum profiles for maximum light and views. Ideal for terraces, patios, and open-plan living, they provide excellent thermal and acoustic performance. Choose from a range of configurations to create flexible, elegant openings for residential and commercial projects.</p>
+      </div>
+    </div>
+    <div class="windows-filter-bar" id="windowsFilter">
+      <h2 class="windows-filter-title">Find what you need fast and easily</h2>
+      <form class="windows-filter-form" action="#" method="get">
+        <div class="windows-filter-row">
+          <label class="windows-filter-label" for="sliding-search">Search</label>
+          <input type="text" id="sliding-search" class="windows-filter-input" name="q" placeholder="Search Keywords">
+        </div>
+        <div class="windows-filter-row">
+          <label class="windows-filter-label" for="sliding-category">Product category</label>
+          <select id="sliding-category" class="windows-filter-select" name="category">
+            <option value="">Sliding and folding doors</option>
+          </select>
+        </div>
+        <div class="windows-filter-row">
+          <label class="windows-filter-label" for="sliding-brand">Brand</label>
+          <select id="sliding-brand" class="windows-filter-select" name="brand">
+            <option value="">All Brands</option>
+          </select>
+        </div>
+        <div class="windows-filter-row">
+          <label class="windows-filter-label" for="sliding-system">System</label>
+          <select id="sliding-system" class="windows-filter-select" name="system">
+            <option value="">All Systems</option>
+          </select>
+        </div>
+        <button type="submit" class="windows-filter-apply">Apply <span class="windows-filter-arrow">→</span></button>
+      </form>
+    </div>
+    <div class="windows-products">
+      <div class="windows-products-inner">
+        <a href="#" class="windows-card">
+          <div class="windows-card-img" style="--card-img: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600')"></div>
+          <span class="windows-card-title">MasterLine 8 — Sliding and folding system</span>
+          <p class="windows-card-desc">Large glass panels with slim profiles for terraces and patios. Precision engineered for smooth operation and outstanding thermal performance.</p>
+          <span class="windows-card-link">Read more</span>
+        </a>
+        <a href="#" class="windows-card">
+          <div class="windows-card-img" style="--card-img: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600')"></div>
+          <span class="windows-card-title">SlimLine 38 — Folding door system</span>
+          <p class="windows-card-desc">Ultra-slim sightlines and flexible configurations. Perfect for opening entire facades to the garden or balcony.</p>
+          <span class="windows-card-link">Read more</span>
+        </a>
+        <a href="#" class="windows-card">
+          <div class="windows-card-img" style="--card-img: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600')"></div>
+          <span class="windows-card-title">ConceptSystem — Panoramic sliding doors</span>
+          <p class="windows-card-desc">Maximum transparency and minimal frames. Ideal for contemporary homes and commercial spaces with large openings.</p>
+          <span class="windows-card-link">Read more</span>
+        </a>
+        <a href="#" class="windows-card">
+          <div class="windows-card-img" style="--card-img: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600')"></div>
+          <span class="windows-card-title">MasterLine 10 — Premium folding system</span>
+          <p class="windows-card-desc">High-end sliding and folding solution for demanding projects. Superior insulation and durability for all climates.</p>
+          <span class="windows-card-link">Read more</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="privacy">
+    <div class="footer-inner">
+      <a href="index.html#privacy" class="footer-link">Privacy Policy</a>
+      <p class="footer-copy">WinDooR PL 2026</p>
+      <div class="footer-contacts">
+        <a href="tel:+421777777777">+421 777 777 777</a>
+        <a href="mailto:info@windoorpl.com">info@windoorpl.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="menu.js"></script>
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

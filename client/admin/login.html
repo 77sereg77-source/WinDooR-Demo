@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | WinDooR PL</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page login-page">
+  <main class="login-card">
+    <h1>WinDooR Admin</h1>
+    <p class="login-subtitle">Sign in to manage content</p>
+    <form id="loginForm" class="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+      <p id="loginError" class="error-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+  </main>
+  <script src="/lib/api.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('loginForm');
+      var errorEl = document.getElementById('loginError');
+      var submitBtn = form.querySelector('button[type="submit"]');
+
+      function setError(msg) {
+        errorEl.textContent = msg || 'Login failed';
+        errorEl.style.display = msg ? 'block' : 'none';
+      }
+
+      function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.textContent = loading ? 'Signing in…' : 'Sign in';
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        setError('');
+        if (typeof API_BASE !== 'string') {
+          setError('Page not loaded correctly. Open from the site (e.g. http://localhost:3000/admin/login.html).');
+          return;
+        }
+        var email = document.getElementById('email').value.trim();
+        var password = document.getElementById('password').value;
+        if (!email || !password) {
+          setError('Enter email and password.');
+          return;
+        }
+        setLoading(true);
+        fetch(API_BASE + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password }),
+          credentials: 'include'
+        })
+          .then(function(r) {
+            var ct = r.headers.get('Content-Type') || '';
+            if (!ct.includes('application/json')) {
+              throw new Error(r.status === 503 ? 'Server unavailable. Try again later.' : 'Server error.');
+            }
+            return r.text().then(function(text) {
+              var data;
+              try { data = text ? JSON.parse(text) : {}; } catch (_) { throw new Error('Invalid response'); }
+              return { ok: r.ok, data: data };
+            });
+          })
+          .then(function(result) {
+            if (result.ok) {
+              window.location.href = '/admin/';
+              return;
+            }
+            setError(result.data.message || result.data.error || 'Login failed');
+          })
+          .catch(function(err) {
+            setError(err.message || 'Network error');
+          })
+          .then(function() { setLoading(false); });
+      });
+    })();
+  </script>
+</body>
+</html>
