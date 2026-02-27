@@ -119,3 +119,42 @@ cd server && npm run dev
 - `npm run db:migrate` — применить миграции
 - `npm run db:seed` — создать админа и начальные данные
 - `npm run db:studio` — Prisma Studio
+# WinDooR Demo
+
+Full-stack demo project for a window & door company website.  
+Includes public landing page, contact form and admin panel for managing requests.
+
+---
+
+## 🚀 Stack
+
+**Backend**
+- Node.js
+- Express
+- PostgreSQL
+- Prisma ORM
+- JWT authentication
+- Docker support
+
+**Frontend**
+- Vanilla JS
+- HTML / CSS
+- Fetch API
+
+---
+
+## ✨ Features
+
+- Public landing page
+- Contact form submission
+- File upload support
+- Admin authentication
+- Admin panel:
+  - View contact requests
+  - Change request status (new → in progress → done)
+- REST API (versioned `/api/v1`)
+- Swagger documentation
+- Security (Helmet, rate limiting)
+- Docker ready
+
+---
