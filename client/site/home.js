@@ -340,7 +340,6 @@
   /* ---------- Motion loop: layers move at different speeds ---------- */
   function startMotion() {
     var panel = document.querySelector('.hero__text');
-    var cursor = $('cursor');
     var captions = Array.prototype.slice.call(document.querySelectorAll('.product__name'));
     // speed: vertical shift, slide: horizontal shift, both per pixel of distance from the screen centre
     var layers = [];
@@ -372,34 +371,48 @@
     new ResizeObserver(measure).observe(document.body);
     window.addEventListener('resize', measure);
 
-    var mouse = { x: 0, y: 0, px: 0, py: 0 };
-    var eased = { x: 0, y: 0, px: 0, py: 0 };
+    var mouse = { x: 0, y: 0 };
+    var eased = { x: 0, y: 0 };
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (finePointer) {
       window.addEventListener('mousemove', function (e) {
         mouse.x = e.clientX / window.innerWidth - 0.5;
         mouse.y = e.clientY / viewH - 0.5;
-        mouse.px = e.clientX;
-        mouse.py = e.clientY;
-        if (!cursor.classList.contains('is-on')) { eased.px = mouse.px; eased.py = mouse.py; }
-        cursor.classList.add('is-on');
-        cursor.classList.toggle('is-card', !!e.target.closest('.product a'));
-        cursor.classList.toggle('is-link', !!e.target.closest('a, button, label, input, select, textarea'));
       }, { passive: true });
-      document.documentElement.addEventListener('mouseleave', function () { cursor.classList.remove('is-on'); });
     }
 
-    // Buttons lean towards the pointer while it is over them
-    if (finePointer) {
-      document.querySelectorAll('.button').forEach(function (b) {
+    if (finePointer && typeof gsap !== 'undefined') startCursor();
+
+    function startCursor() {
+      // Created on the first mouse movement, so the ring starts at the pointer
+      window.addEventListener('mousemove', function (e) {
+        if (typeof MouseFollower === 'undefined') return;
+        MouseFollower.registerGSAP(gsap);
+        // Mouse Follower 1.2.1 freezes the ring when the mouse moves exactly along one axis:
+        // it skips drawing if either speed is zero. Skip only when both are.
+        var render = MouseFollower.prototype.render;
+        MouseFollower.prototype.render = function (force) {
+          render.call(this, force === true || this.vel.x !== 0 || this.vel.y !== 0);
+        };
+        new MouseFollower({
+          speed: 0.9,
+          ease: 'power3.out',
+          initialPos: [e.clientX, e.clientY],
+          stateDetection: {
+            '-pointer': 'a, button, label, input, select, textarea',
+            '-card': '.product a',
+            '-hidden': '.button, .top__cta',
+          },
+        });
+      }, { once: true });
+      // Buttons lean towards the pointer and spring back
+      document.querySelectorAll('.button, .top__cta').forEach(function (b) {
         b.addEventListener('mousemove', function (e) {
           var r = b.getBoundingClientRect();
-          var dx = (e.clientX - r.left - r.width / 2) * 0.18;
-          var dy = (e.clientY - r.top - r.height / 2) * 0.3;
-          b.animate({ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { duration: 500, fill: 'forwards', easing: 'ease-out' });
+          gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.6, ease: 'power3.out' });
         });
         b.addEventListener('mouseleave', function () {
-          b.animate({ transform: 'none' }, { duration: 600, fill: 'forwards', easing: 'cubic-bezier(.2, 1.4, .4, 1)' });
+          gsap.to(b, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, 0.4)' });
         });
       });
     }
@@ -419,7 +432,7 @@
         var photoShift = scroll * 0.32;
         var shift = 0;
         if (glide) {
-          var t = Math.min((now - glide.start) / 1600, 1);
+          var t = Math.min((now - glide.start) / 2000, 1);
           shift = 90 * (1 - easeOut(Math.max(t, 0)));
           moveWord(glide.from, x - 90 + shift, y, photoShift);
           if (t === 1) glide = null;
@@ -440,12 +453,6 @@
         l.el.style.translate = l.axis === 'x' ? d + ' 0' : '0 ' + d;
       });
 
-      if (finePointer) {
-        eased.px += (mouse.px - eased.px) * 0.18;
-        eased.py += (mouse.py - eased.py) * 0.18;
-        // "translate", not "transform": otherwise the CSS scale would multiply the distance
-        cursor.style.translate = eased.px.toFixed(1) + 'px ' + eased.py.toFixed(1) + 'px';
-      }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

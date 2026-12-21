@@ -105,21 +105,22 @@ h2 { font-size: clamp(36px, 5.6vw, 88px); line-height: 1; }
 /* The letters are a cut-out: they move, the photo seen through them does not.
    home.js sets the background size and offset so it lines up with .slide__photo. */
 .slide__word {
-  position: absolute; left: 0; right: 0; bottom: 0; height: calc(13.5vw + 68px);
-  opacity: 0; transition: opacity 1s ease .15s;
+  position: absolute; left: 0; right: 0; bottom: 0; height: calc(12.5vw + 68px);
+  opacity: 0; transition: opacity .45s ease;
   background-repeat: no-repeat; will-change: transform;
-  filter: brightness(1.55) saturate(1.1);
+  filter: brightness(1.75) saturate(1.1);
   display: flex; align-items: flex-end; justify-content: center;
   padding-bottom: 68px;
   /* A light veil over the photo keeps the letters readable where the photo is dark. */
   background-color: transparent;
-  background-image: linear-gradient(rgba(232, 243, 238, .2), rgba(232, 243, 238, .2)), var(--photo);
+  background-image: linear-gradient(rgba(232, 243, 238, .24), rgba(232, 243, 238, .24)), var(--photo);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
-  font-size: 16vw; line-height: .78; font-weight: 700; font-stretch: 116%; letter-spacing: -.035em;
+  font-size: 14.6vw; line-height: .78; font-weight: 310; font-stretch: 125%; letter-spacing: -.02em;
   white-space: nowrap; user-select: none;
 }
-.slide__word.is-ready { opacity: 1; }
+/* The new word fades in slowly, after its photo is already there */
+.slide.is-active .slide__word.is-ready { opacity: 1; transition: opacity 1.4s cubic-bezier(.4, 0, .3, 1) .4s; }
 .hero__text { position: relative; z-index: 3; max-width: 700px; padding: clamp(28px, 3.4vw, 54px); background: var(--ink); will-change: transform; }
 .hero h1 { font-size: clamp(34px, min(4.4vw, 8vh), 70px); line-height: 1.02; }
 .hero p { max-width: 42ch; margin: 20px 0 28px; font-size: 18px; color: #c9d5d0; }
@@ -130,7 +131,7 @@ h2 { font-size: clamp(36px, 5.6vw, 88px); line-height: 1; }
 .js .hero__text > :nth-child(2) { animation: rise-in .8s .75s var(--ease) both; }
 .js .hero__text > :nth-child(3) { animation: rise-in .8s 1s var(--ease) both; }
 .js .hero__bar { animation: fade-in .8s 1.9s ease both; }
-.js .slides-intro .slide__word { transition-delay: 1.3s; }
+.js .slides-intro .slide.is-active .slide__word.is-ready { transition-delay: 1.3s; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes rise-in { from { opacity: 0; translate: 0 26px; } }
 .hero__bar { position: absolute; z-index: 3; left: var(--gap); right: var(--gap); bottom: 10px; display: flex; align-items: center; gap: 14px; }
@@ -267,16 +268,20 @@ h2 { font-size: clamp(36px, 5.6vw, 88px); line-height: 1; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .foot p { color: var(--mute); }
 
-/* Cursor ring, mouse only */
-.cursor { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .js .cursor { display: block; position: fixed; left: -16px; top: -16px; z-index: 40; width: 32px; height: 32px; border: 1.5px solid #fff; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .3s, scale .35s var(--ease); }
-  .js .cursor.is-on { opacity: 1; }
-  .js .cursor.is-link { scale: 1.5; }
-  .cursor svg { position: absolute; inset: 6px; width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.8; opacity: 0; rotate: 45deg; transition: opacity .3s, rotate .45s var(--ease); }
-  .js .cursor.is-card { scale: 2.1; }
-  .js .cursor.is-card svg { opacity: 1; rotate: -45deg; }
+/* Cursor ring: Mouse Follower plugin (vendor/), restyled from a dot to a thin ring */
+.mf-cursor { color: #fff; mix-blend-mode: difference; }
+.mf-cursor::before { top: -19px; left: -19px; width: 38px; height: 38px; background: transparent; border: 1px solid #fff; transform: scale(1); transition: transform .45s var(--ease), opacity .3s; }
+.mf-cursor::after {
+  content: ""; position: absolute; top: -10px; left: -10px; width: 20px; height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M6 18 18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: translate(-8px, 8px); transition: opacity .3s, transform .45s var(--ease);
 }
+.mf-cursor.-pointer::before { transform: scale(1.3); }
+.mf-cursor.-card::before { transform: scale(1.9); }
+.mf-cursor.-card::after { opacity: 1; transform: none; }
+.mf-cursor.-active::before { transform: scale(.8); }
+.mf-cursor.-hidden::before { transform: scale(0); opacity: 0; }
+.mf-cursor.-hidden::after { opacity: 0; }
 
 /* Reveal on scroll; only applied when JS is running */
 .js .reveal { opacity: 0; transform: translateY(36px); }
@@ -306,8 +311,7 @@ h2 { font-size: clamp(36px, 5.6vw, 88px); line-height: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .cursor { display: none; }
-  .slide__word { opacity: 1; }
+  .slide.is-active .slide__word { opacity: 1; }
   .js .reveal { opacity: 1; transform: none; }
   .tick.is-active i { transform: none; }
 }
