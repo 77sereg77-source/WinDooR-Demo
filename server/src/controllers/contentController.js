@@ -37,15 +37,9 @@ async function deleteHeroSlide(req, res) {
   res.json({ ok: true });
 }
 
-async function getMedia(req, res) {
-  const limit = Math.min(parseInt(req.query.limit, 10) || 100, 200);
-  const list = await contentService.getMediaList(limit);
-  const path = require('path');
-  const media = list.map((m) => ({
-    ...m,
-    url: '/api/v1/uploads/' + path.basename(m.path),
-  }));
-  res.json({ media });
+async function orderHeroSlides(req, res) {
+  const slides = await contentService.orderHeroSlides(req.body.ids);
+  res.json({ slides });
 }
 
 module.exports = {
@@ -56,5 +50,5 @@ module.exports = {
   updateHeroSlide,
   createHeroSlide,
   deleteHeroSlide,
-  getMedia,
+  orderHeroSlides,
 };

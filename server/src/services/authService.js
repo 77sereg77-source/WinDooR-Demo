@@ -39,7 +39,11 @@ async function login(email, password) {
   if (!ok) {
     throw new ApiError(401, 'Invalid email or password');
   }
-  const token = signToken({ sub: user.id, role: user.role });
+  return startSession(user);
+}
+
+function startSession(user) {
+  const token = signToken({ sub: user.id, role: user.role, v: user.tokenVersion });
   return {
     user: { id: user.id, email: user.email, role: user.role },
     token,
@@ -47,21 +51,34 @@ async function login(email, password) {
   };
 }
 
-async function me(userId) {
+/** The user behind a token, or null if it is invalid, expired or older than the last password change. */
+async function getUserByToken(token) {
+  const payload = verifyToken(token);
+  if (!payload) return null;
   const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { id: true, email: true, role: true },
+    where: { id: payload.sub },
+    select: { id: true, email: true, role: true, tokenVersion: true },
   });
-  if (!user) {
-    throw new ApiError(404, 'User not found');
+  if (!user || user.tokenVersion !== (payload.v ?? 0)) return null;
+  return { id: user.id, email: user.email, role: user.role };
+}
+
+async function changePassword(userId, currentPassword, newPassword) {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!(await bcrypt.compare(currentPassword, user.password))) {
+    throw new ApiError(400, 'The current password is wrong');
   }
-  return user;
+  const updated = await prisma.user.update({
+    where: { id: userId },
+    data: { password: await bcrypt.hash(newPassword, 12), tokenVersion: { increment: 1 } },
+  });
+  return startSession(updated);
 }
 
 module.exports = {
   login,
-  me,
-  verifyToken,
+  getUserByToken,
+  changePassword,
   cookieName: config.jwt.cookieName,
   cookieOptions: COOKIE_OPTIONS,
 };

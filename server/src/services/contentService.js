@@ -44,6 +44,10 @@ async function deleteHeroSlide(id) {
   return sectionService.deleteHeroSlide(id);
 }
 
+async function orderHeroSlides(ids) {
+  return sectionService.orderHeroSlides(ids);
+}
+
 async function getSections(pageId) {
   return prisma.section.findMany({
     where: { pageId },
@@ -109,6 +113,7 @@ module.exports = {
   updateHeroSlide,
   createHeroSlide,
   deleteHeroSlide,
+  orderHeroSlides,
   getSections,
   upsertSection,
   getMediaList,

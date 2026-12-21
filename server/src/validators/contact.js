@@ -9,8 +9,9 @@ const contactBody = z.object({
   message: z.preprocess(function (v) { return (v === '' || v == null) ? undefined : v; }, z.string().max(2000).optional()),
 });
 
-const updateStatusBody = z.object({
-  status: z.enum(['new', 'in_progress', 'done']),
-});
+const updateRequestBody = z.object({
+  status: z.enum(['new', 'in_progress', 'done']).optional(),
+  note: z.string().max(5000).transform((s) => s.trim() || null).optional(),
+}).refine((data) => Object.keys(data).length > 0, { message: 'At least one field required' });
 
-module.exports = { contactBody, updateStatusBody };
+module.exports = { contactBody, updateRequestBody };

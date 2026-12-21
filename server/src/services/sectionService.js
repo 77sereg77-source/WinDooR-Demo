@@ -79,7 +79,7 @@ async function createHeroSlide(data) {
   const newSlide = {
     id: generateId(),
     imageUrl: data.imageUrl || '',
-    sortOrder: data.sortOrder ?? slides.length,
+    sortOrder: slides.reduce((max, s) => Math.max(max, s.sortOrder ?? 0), -1) + 1,
     active: data.active !== false,
   };
   slides.push(newSlide);
@@ -105,10 +105,27 @@ async function deleteHeroSlide(id) {
   return { ok: true };
 }
 
+async function orderHeroSlides(ids) {
+  const page = await getHomePage();
+  const section = await getHeroSection(page.id);
+  const slides = getSlidesFromContent(section.content);
+  const byId = new Map(slides.map((s) => [s.id, s]));
+  if (new Set(ids).size !== slides.length || ids.length !== slides.length || !ids.every((id) => byId.has(id))) {
+    throw new ApiError(409, 'The slides have changed. Reload the page and try again.');
+  }
+  const ordered = ids.map((id, i) => ({ ...byId.get(id), sortOrder: i }));
+  await prisma.section.update({
+    where: { id: section.id },
+    data: { content: { ...section.content, slides: ordered } },
+  });
+  return ordered;
+}
+
 module.exports = {
   getHeroSlides,
   getAllHeroSlides,
   updateHeroSlide,
   createHeroSlide,
   deleteHeroSlide,
+  orderHeroSlides,
 };

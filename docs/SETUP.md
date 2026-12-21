@@ -64,7 +64,7 @@ npm run dev
 
 ## 4. Структура и фронтенд
 
-- Публичный сайт: **`client/site/`**. Админка: **`client/admin/`**. Общий API-клиент: **`client/api/api.js`** (раздаётся как `/lib/api.js`).
+- Публичный сайт: **`client/site/`**. Админка: **`client/admin/`**. Счётчик посещений: **`client/api/track.js`** (раздаётся как `/lib/track.js`).
 - Статика: `/` → `client/site/`, `/admin/` → `client/admin/`.
 
 ## 5. Полезные команды (в папке `server/`)

@@ -107,6 +107,42 @@ const swaggerDocument = {
         },
       },
     },
+    '/api/v1/admin/stats': {
+      get: {
+        tags: ['admin', 'stats'],
+        summary: 'Visitors, page views and requests by day, with the previous period for comparison',
+        parameters: [
+          { name: 'days', in: 'query', required: false, schema: { type: 'integer', enum: [7, 30, 90], default: 30 } },
+        ],
+        responses: {
+          200: { description: 'Statistics' },
+          401: { description: 'Unauthorized' },
+        },
+      },
+    },
+    '/api/v1/admin/hero-slides/order': {
+      put: {
+        tags: ['admin', 'slides'],
+        summary: 'Save the order of slides',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: { ids: { type: 'array', items: { type: 'string' } } },
+                required: ['ids'],
+              },
+            },
+          },
+        },
+        responses: {
+          200: { description: 'Slides in the new order' },
+          401: { description: 'Unauthorized' },
+          409: { description: 'The list of slides has changed meanwhile' },
+        },
+      },
+    },
   },
 };
 

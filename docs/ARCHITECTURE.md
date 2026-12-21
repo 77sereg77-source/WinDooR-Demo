@@ -22,11 +22,12 @@ client/
 ├── site/       # Публичный сайт (страницы, стили, скрипты)
 ├── admin/      # Админ-панель (логин, дашборд, управление контентом)
 ├── shared/     # Общие ресурсы для site и admin
-└── api/        # Запросы к backend → api.js отдаётся как /lib/api.js
+└── api/        # Счётчик посещений → track.js отдаётся как /lib/track.js
 ```
 
 - Админка авторизуется через backend (POST /api/v1/auth/login), работает по REST API.
-- Общий скрипт `client/api/api.js` подключается в админке как `/lib/api.js` и даёт `window.api()`, `window.API_BASE`.
+- `client/api/track.js` подключён на всех страницах сайта и считает просмотры для статистики.
+- Админка — одна страница `client/admin/index.html`; разделы лежат в `client/admin/js/`, общие функции в `core.js`.
 
 ## Server (слои)
 
@@ -57,6 +58,6 @@ server/src/
 
 - `/` → `client/site/`
 - `/admin/` → `client/admin/`
-- `/lib/` → `client/api/` (в т.ч. api.js)
+- `/lib/` → `client/api/` (track.js)
 
 Загруженные файлы: `GET /api/v1/uploads/:filename`.

@@ -2,63 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Requests | WinDooR Admin</title>
-  <link rel="stylesheet" href="admin.css">
+  <title>Requests | WinDooR admin</title>
+  <!-- Old address, kept for bookmarks -->
+  <meta http-equiv="refresh" content="0; url=/admin/#requests">
 </head>
-<body class="admin-page requests-page">
-  <header class="admin-header">
-    <h1>WinDooR Admin</h1>
-    <div class="admin-header-actions">
-      <a href="/admin/" class="btn btn-ghost">Dashboard</a>
-      <a href="/" class="btn btn-ghost" target="_blank">View site</a>
-      <button type="button" id="logoutBtn" class="btn btn-ghost">Logout</button>
-    </div>
-  </header>
-  <nav class="admin-nav">
-    <a href="/admin/" class="nav-link">Hero slides</a>
-    <a href="/admin/#media" class="nav-link">Media</a>
-    <a href="/admin/requests.html" class="nav-link active">Requests</a>
-  </nav>
-  <main class="admin-main">
-    <section class="admin-section">
-      <h2>Contact requests</h2>
-      <p class="section-desc">Incoming contact form submissions. Change status: new → in progress → done.</p>
-      <div class="requests-filters">
-        <select id="statusFilter" class="input input-select">
-          <option value="">All statuses</option>
-          <option value="new">New</option>
-          <option value="in_progress">In progress</option>
-          <option value="done">Done</option>
-        </select>
-        <input type="search" id="searchInput" class="input" placeholder="Search by name or phone">
-        <select id="sortSelect" class="input input-select">
-          <option value="desc">Newest first</option>
-          <option value="asc">Oldest first</option>
-        </select>
-        <span id="newCountBadge" class="badge badge-new-count">New: 0</span>
-      </div>
-      <div class="table-wrap">
-        <table class="admin-table" id="requestsTable">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Phone</th>
-              <th>Email</th>
-              <th>Message</th>
-              <th>Status</th>
-              <th>Date</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="requestsBody"></tbody>
-        </table>
-      </div>
-      <p id="emptyState" class="empty-state" style="display: none;">No requests yet.</p>
-    </section>
-  </main>
-  <script src="/lib/api.js"></script>
-  <script src="admin.js"></script>
-  <script src="requests.js"></script>
-</body>
+<body><a href="/admin/#requests">Requests</a></body>
 </html>

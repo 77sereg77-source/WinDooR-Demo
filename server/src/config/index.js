@@ -41,6 +41,10 @@ module.exports = {
     email: process.env.ADMIN_EMAIL || 'admin@windoorpl.com',
     password: process.env.ADMIN_PASSWORD || 'admin',
   },
+  stats: {
+    // Days in the statistics start at midnight in this time zone
+    timezone: process.env.STATS_TIMEZONE || 'Europe/Kiev',
+  },
   upload: {
     dir: process.env.UPLOAD_DIR || 'uploads',
     maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 10,

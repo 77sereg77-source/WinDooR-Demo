@@ -9,7 +9,7 @@ Production-ready структура: **client** (frontend) и **server** (backen
 │   ├── site/               # Публичный сайт (HTML, CSS, JS)
 │   ├── admin/              # Админ-панель
 │   ├── shared/              # Общие ресурсы
-│   └── api/                 # Запросы к backend (api.js → /lib/api.js)
+│   └── api/                 # Счётчик посещений (track.js → /lib/track.js)
 ├── server/                 # Backend (Node.js + Express + Prisma)
 │   ├── src/
 │   │   ├── config/         # env, paths
@@ -71,6 +71,17 @@ npm run dev
 - API: http://localhost:3000/api/v1/...
 
 Первый вход в админку: логин/пароль из `ADMIN_EMAIL` / `ADMIN_PASSWORD` (после seed по умолчанию `admin@windoorpl.com` / `admin`).
+
+## Админка
+
+- **Overview** — посетители, просмотры, заявки по дням, популярные страницы, источники и устройства
+- **Requests** — заявки: поиск, статусы, заметки, выгрузка в Excel (CSV)
+- **Slides** — фото на главной: порядок, показать/скрыть, замена
+- **Products** — товары на главной
+- **Photos** — загруженные фото и где они используются
+- **Account** — смена пароля
+
+Статистика собирается без cookies. IP-адрес не сохраняется: вместо него пишется анонимный код, который меняется каждый день. Начало суток задаёт `STATS_TIMEZONE`.
 
 ## Запуск через Docker
 

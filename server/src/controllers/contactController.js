@@ -2,43 +2,33 @@
 
 const contactRequestService = require('../services/contactRequestService');
 
+const MAX_LIMIT = 5000;
+
 async function submit(req, res) {
   const request = await contactRequestService.create(req.body);
   res.status(201).json({ success: true, id: request.id });
 }
 
-async function list(req, res) {
-  const filters = {
-    status: req.query.status || undefined,
-  };
-  const requests = await contactRequestService.getAll(filters);
-  res.json({ requests });
-}
-
 async function getRequests(req, res) {
-  const filters = {
-    status: req.query.status || undefined,
-    search: req.query.search || undefined,
-    sort: req.query.sort || undefined,
-  };
-  const requests = await contactRequestService.list(filters);
-  res.json({ requests });
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), MAX_LIMIT);
+  const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+  res.json(await contactRequestService.list({
+    status: req.query.status,
+    search: String(req.query.search || '').trim(),
+    sort: req.query.sort,
+    limit,
+    offset,
+  }));
 }
 
-async function updateRequestStatus(req, res) {
-  const request = await contactRequestService.updateStatus(req.params.id, req.body.status);
+async function updateRequest(req, res) {
+  const request = await contactRequestService.update(req.params.id, req.body);
   res.json({ request });
 }
 
 async function remove(req, res) {
-  const result = await contactRequestService.deleteById(req.params.id);
-  res.json(result);
+  await contactRequestService.deleteById(req.params.id);
+  res.json({ ok: true });
 }
 
-module.exports = {
-  submit,
-  list,
-  getRequests,
-  updateRequestStatus,
-  remove,
-};
+module.exports = { submit, getRequests, updateRequest, remove };

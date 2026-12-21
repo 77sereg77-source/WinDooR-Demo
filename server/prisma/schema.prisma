@@ -8,21 +8,23 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  role      String   @default("admin")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(cuid())
+  email        String   @unique
+  password     String
+  role         String   @default("admin")
+  /// Raised when the password changes: older sessions stop working
+  tokenVersion Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Page {
-  id        String   @id @default(cuid())
-  slug      String   @unique
+  id        String    @id @default(cuid())
+  slug      String    @unique
   title     String
   sections  Section[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Section {
@@ -57,7 +59,24 @@ model ContactRequest {
   email     String?
   message   String?
   status    String   @default("new")
+  /// For staff only, never shown on the site
+  note      String?
   createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model PageView {
+  id        Int      @id @default(autoincrement())
+  path      String
+  /// null: internal link, empty: direct visit, otherwise the other site's host
+  referrer  String?
+  /// Anonymous code that changes every day
+  visitor   String
+  device    String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model Product {

@@ -14,9 +14,15 @@ function logout(req, res) {
   res.json({ ok: true });
 }
 
-async function me(req, res) {
-  const user = await authService.me(req.user.id);
-  res.json({ user });
+function me(req, res) {
+  res.json({ user: req.user });
 }
 
-module.exports = { login, logout, me };
+async function changePassword(req, res) {
+  const { currentPassword, newPassword } = req.body;
+  const { token, cookieOptions } = await authService.changePassword(req.user.id, currentPassword, newPassword);
+  res.cookie(authService.cookieName, token, cookieOptions);
+  res.json({ ok: true });
+}
+
+module.exports = { login, logout, me, changePassword };
