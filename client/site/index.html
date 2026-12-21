@@ -8,11 +8,12 @@
   <meta name="theme-color" content="#121a18">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="vendor/mouse-follower.min.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <header class="top" id="top">
     <a class="logo" href="/" aria-label="WinDooR PL, home">
@@ -77,7 +78,7 @@
       <div class="hero__text">
         <h1>Open the wall.<br>Keep the warmth.</h1>
         <p>Aluminium windows, doors and glass walls, measured, made and fitted for one building at a time: yours.</p>
-        <a class="button" href="#contact">Get an estimate<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="round" href="#contact"><span>Get an estimate</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
       </div>
       <div class="hero__bar">
         <button type="button" class="hero__pause" id="slidePause" aria-label="Pause slideshow"></button>
@@ -141,7 +142,7 @@
       <div class="craft__body">
         <h2>Drawn first.<br>Cut once.</h2>
         <p>Every opening is measured on site and drawn at full detail before a single profile is cut. You see the drawing, change what you want, and sign it off.</p>
-        <a class="craft__link" href="how-we-working.html">See how we work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="round round--dark" href="how-we-working.html"><span>See how we work</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
       </div>
       <div class="craft__photo" data-speed="-0.09"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1400" srcset="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=700 700w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=2000 2000w" sizes="(max-width: 760px) 100vw, 62vw" alt="Hands marking up an architectural drawing" loading="lazy" decoding="async"></div>
     </section>
@@ -282,7 +283,7 @@
         <p class="form__error" id="formError" role="alert"></p>
         <div class="form__actions">
           <button type="button" class="form__back" id="formBack" hidden>Back</button>
-          <button type="submit" class="button" id="formNext">Next</button>
+          <button type="submit" class="round" id="formNext"><span id="formNextLabel">Next</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></i></button>
         </div>
       </form>
       <div class="form form--done" id="formDone" tabindex="-1" hidden>
@@ -306,7 +307,6 @@
 
   <script src="vendor/lenis.min.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/mouse-follower.min.js" defer></script>
   <script src="home.js" defer></script>
 </body>
 </html>

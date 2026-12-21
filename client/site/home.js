@@ -245,6 +245,7 @@
   var steps = Array.prototype.slice.call(form.querySelectorAll('[data-step]'));
   var errorBox = $('formError');
   var nextBtn = $('formNext');
+  var nextLabel = $('formNextLabel');
   var backBtn = $('formBack');
   var done = $('formDone');
   var stepIndex = 0;
@@ -255,7 +256,7 @@
     $('formProgress').textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
     $('formBar').style.transform = 'scaleX(' + (i + 1) / steps.length + ')';
     backBtn.hidden = i === 0;
-    nextBtn.textContent = i === steps.length - 1 ? 'Send request' : 'Next';
+    nextLabel.textContent = i === steps.length - 1 ? 'Send request' : 'Next';
     errorBox.textContent = '';
     if (moveFocus) steps[i].querySelector('legend').focus();
   }
@@ -288,7 +289,7 @@
     var data = new FormData(form);
     var email = data.get('email').trim();
     nextBtn.disabled = true;
-    nextBtn.textContent = 'Sending';
+    nextLabel.textContent = 'Sending';
     fetch(API + '/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -307,7 +308,7 @@
       errorBox.textContent = (err instanceof TypeError ? '' : err.message) || 'The request was not sent. Try again, or call us.';
     }).finally(function () {
       nextBtn.disabled = false;
-      nextBtn.textContent = 'Send request';
+      nextLabel.textContent = 'Send request';
     });
   }
 
@@ -381,35 +382,42 @@
       }, { passive: true });
     }
 
-    if (finePointer && typeof gsap !== 'undefined') startCursor();
+    // Cursor ring: follows with a lag, fills up over links, steps aside for the yellow circles
+    var ring = $('cursor');
+    var ringNow = { x: 0, y: 0, scale: 0.7 };
+    var ringTo = { x: 0, y: 0, scale: 0.7 };
+    if (finePointer) {
+      window.addEventListener('pointermove', function (e) {
+        ringTo.x = e.clientX;
+        ringTo.y = e.clientY;
+        if (ring.classList.contains('is-on')) return;
+        ringNow.x = ringTo.x;
+        ringNow.y = ringTo.y;
+        ring.classList.add('is-on');
+      }, { passive: true });
+      document.addEventListener('pointerover', function (e) {
+        var over = !!e.target.closest('a, button, label, input, select, textarea');
+        var onCircle = !!e.target.closest('.round, .concepts__nav button');
+        ringTo.scale = onCircle ? 0 : over ? 1.15 : 0.7;
+        ring.classList.toggle('is-link', over && !onCircle);
+      });
+      document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('is-on'); });
+    }
 
-    function startCursor() {
-      // Created on the first mouse movement, so the ring starts at the pointer
-      window.addEventListener('mousemove', function (e) {
-        if (typeof MouseFollower === 'undefined') return;
-        MouseFollower.registerGSAP(gsap);
-        // Mouse Follower 1.2.1 freezes the ring when the mouse moves exactly along one axis:
-        // it skips drawing if either speed is zero. Skip only when both are.
-        var render = MouseFollower.prototype.render;
-        MouseFollower.prototype.render = function (force) {
-          render.call(this, force === true || this.vel.x !== 0 || this.vel.y !== 0);
-        };
-        new MouseFollower({
-          speed: 0.9,
-          ease: 'power3.out',
-          initialPos: [e.clientX, e.clientY],
-          stateDetection: {
-            '-pointer': 'a, button, label, input, select, textarea',
-            '-card': '.product a',
-            '-hidden': '.button, .top__cta',
-          },
-        });
-      }, { once: true });
-      // Buttons lean towards the pointer and spring back
-      document.querySelectorAll('.button, .top__cta').forEach(function (b) {
+    function moveRing() {
+      ringNow.x += (ringTo.x - ringNow.x) * 0.16;
+      ringNow.y += (ringTo.y - ringNow.y) * 0.16;
+      ringNow.scale += (ringTo.scale - ringNow.scale) * 0.14;
+      var half = ring.offsetWidth / 2;
+      ring.style.transform = 'translate3d(' + (ringNow.x - half).toFixed(1) + 'px,' + (ringNow.y - half).toFixed(1) + 'px,0) scale(' + ringNow.scale.toFixed(3) + ')';
+    }
+
+    // Round buttons lean towards the pointer and spring back
+    if (finePointer && typeof gsap !== 'undefined') {
+      document.querySelectorAll('.round').forEach(function (b) {
         b.addEventListener('mousemove', function (e) {
           var r = b.getBoundingClientRect();
-          gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.6, ease: 'power3.out' });
+          gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.12, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.6, ease: 'power3.out' });
         });
         b.addEventListener('mouseleave', function () {
           gsap.to(b, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, 0.4)' });
@@ -453,6 +461,7 @@
         l.el.style.translate = l.axis === 'x' ? d + ' 0' : '0 ' + d;
       });
 
+      if (finePointer) moveRing();
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
