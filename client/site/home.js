@@ -18,7 +18,7 @@
   /* ---------- Smooth scrolling with inertia (mouse wheel only; touch stays native) ---------- */
   var lenis = null;
   if (!reduceMotion && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ lerp: 0.085, anchors: { offset: -76 } });
+    lenis = new Lenis({ lerp: 0.075, anchors: { offset: -76 } });
   }
 
   /* ---------- Header and menu ---------- */
@@ -66,6 +66,7 @@
 
   function showSlide(next) {
     if (next === current) return;
+    slidesBox.classList.remove('slides-intro');
     slides[current].classList.remove('is-active');
     slides[next].classList.add('is-active');
     glide = { from: slides[current], to: slides[next], start: performance.now() };
@@ -112,7 +113,49 @@
       return b;
     });
     updateTicks();
+    slides.forEach(loadSize);
+    placeWords();
   }
+
+  // Letters are a window onto the photo. The photo fills the hero ("cover"), so the same
+  // size and position are worked out here and applied behind the letters.
+  var view = { w: 0, h: 0, wordTop: 0 };
+  var wordShift = { x: 0, y: 0, photoY: 0 };
+
+  function loadSize(slide) {
+    var match = /url\((['"]?)(.*?)\1\)/.exec(slide.style.getPropertyValue('--photo'));
+    if (!match) return;
+    var img = new Image();
+    img.onload = function () {
+      slide.ratio = img.naturalWidth / img.naturalHeight;
+      placeWords();
+      slide.lastElementChild.classList.add('is-ready');
+    };
+    img.src = match[2];
+  }
+
+  function placeWords() {
+    view.w = hero.offsetWidth;
+    view.h = hero.offsetHeight;
+    slides.forEach(function (s) {
+      if (!s.ratio) return;
+      s.photoW = Math.max(view.w, view.h * s.ratio);
+      s.photoH = s.photoW / s.ratio;
+      s.lastElementChild.style.backgroundSize = 'auto, ' + s.photoW + 'px ' + s.photoH + 'px';
+      view.wordTop = view.h - s.lastElementChild.offsetHeight;
+      moveWord(s, wordShift.x, wordShift.y, wordShift.photoY);
+    });
+  }
+
+  function moveWord(slide, x, y, photoY) {
+    if (!slide.ratio) return;
+    var word = slide.lastElementChild;
+    var left = (view.w - slide.photoW) / 2 - x;
+    var top = (view.h - slide.photoH) / 2 + photoY - view.wordTop - y;
+    word.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+    word.style.backgroundPosition = '0 0, ' + left.toFixed(2) + 'px ' + top.toFixed(2) + 'px';
+  }
+  window.addEventListener('resize', placeWords);
 
   function makeSlide(url, active) {
     var slide = document.createElement('div');
@@ -307,8 +350,8 @@
     if (window.innerWidth > 760) {
       document.querySelectorAll('.product').forEach(function (el, i) { addLayer(el, el, i % 2 ? 0.1 : 0.03, 'y'); });
       captions.forEach(function (el) {
-        addLayer(el, el, 0.06, 'y');
-        addLayer(el.nextElementSibling, el, 0.06, 'y');
+        addLayer(el, el, 0.17, 'y');
+        addLayer(el.nextElementSibling, el, 0.17, 'y');
       });
     }
 
@@ -340,15 +383,28 @@
         mouse.py = e.clientY;
         if (!cursor.classList.contains('is-on')) { eased.px = mouse.px; eased.py = mouse.py; }
         cursor.classList.add('is-on');
+        cursor.classList.toggle('is-card', !!e.target.closest('.product a'));
         cursor.classList.toggle('is-link', !!e.target.closest('a, button, label, input, select, textarea'));
       }, { passive: true });
       document.documentElement.addEventListener('mouseleave', function () { cursor.classList.remove('is-on'); });
     }
 
-    function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
-    function moveWord(slide, x, y) {
-      slide.lastElementChild.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+    // Buttons lean towards the pointer while it is over them
+    if (finePointer) {
+      document.querySelectorAll('.button').forEach(function (b) {
+        b.addEventListener('mousemove', function (e) {
+          var r = b.getBoundingClientRect();
+          var dx = (e.clientX - r.left - r.width / 2) * 0.18;
+          var dy = (e.clientY - r.top - r.height / 2) * 0.3;
+          b.animate({ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { duration: 500, fill: 'forwards', easing: 'ease-out' });
+        });
+        b.addEventListener('mouseleave', function () {
+          b.animate({ transform: 'none' }, { duration: 600, fill: 'forwards', easing: 'cubic-bezier(.2, 1.4, .4, 1)' });
+        });
+      });
     }
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
 
     function frame(now) {
       if (lenis) lenis.raf(now);
@@ -358,18 +414,20 @@
 
       if (scroll < heroHeight) {
         // Letters never stand still: slow drift, a pull towards the mouse, and a glide on every new photo.
-        var x = (Math.sin(now / 2600) * 12 - eased.x * 48) * Math.min(window.innerWidth / 1200, 1.3);
-        var y = Math.cos(now / 3400) * 5 - eased.y * 22;
+        var x = (Math.sin(now / 2600) * 10 - eased.x * 40) * Math.min(window.innerWidth / 1200, 1.3);
+        var y = Math.cos(now / 3400) * 3 - eased.y * 14;
+        var photoShift = scroll * 0.32;
         var shift = 0;
         if (glide) {
           var t = Math.min((now - glide.start) / 1600, 1);
-          shift = 110 * (1 - easeOut(Math.max(t, 0)));
-          moveWord(glide.from, x - 110 + shift, y);
+          shift = 90 * (1 - easeOut(Math.max(t, 0)));
+          moveWord(glide.from, x - 90 + shift, y, photoShift);
           if (t === 1) glide = null;
         }
         if (slides[current]) {
-          moveWord(slides[current], x + shift, y);
-          var photoY = 'translate3d(0,' + (scroll * 0.32).toFixed(2) + 'px,0)';
+          wordShift = { x: x, y: y, photoY: photoShift };
+          moveWord(slides[current], x + shift, y, photoShift);
+          var photoY = 'translate3d(0,' + photoShift.toFixed(2) + 'px,0)';
           slides.forEach(function (s) { s.firstElementChild.style.transform = photoY; });
         }
         panel.style.transform = 'translate3d(0,' + (scroll * -0.14).toFixed(2) + 'px,0)';
@@ -385,7 +443,8 @@
       if (finePointer) {
         eased.px += (mouse.px - eased.px) * 0.18;
         eased.py += (mouse.py - eased.py) * 0.18;
-        cursor.style.transform = 'translate3d(' + eased.px.toFixed(1) + 'px,' + eased.py.toFixed(1) + 'px,0)';
+        // "translate", not "transform": otherwise the CSS scale would multiply the distance
+        cursor.style.translate = eased.px.toFixed(1) + 'px ' + eased.py.toFixed(1) + 'px';
       }
       requestAnimationFrame(frame);
     }
