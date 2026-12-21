@@ -12,6 +12,7 @@ const { apiLimiter } = require('./middlewares/rateLimit');
 const { notFoundHandler } = require('./middlewares/notFoundHandler');
 const { errorHandler } = require('./middlewares/errorHandler');
 const swaggerDocument = require('./docs/swagger');
+const config = require('./config');
 
 const app = express();
 
@@ -23,6 +24,9 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'"],
       imgSrc: ["'self'", "data:", "https:"],
       connectSrc: ["'self'"],
+      // Safari applies this to http://localhost too and then loads no CSS or JS,
+      // so it is only sent in production, where the site runs over HTTPS.
+      upgradeInsecureRequests: config.env === 'production' ? [] : null,
     },
   },
 }));
