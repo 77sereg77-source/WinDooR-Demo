@@ -2,323 +2,293 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WE CREATE INDIVIDUAL GLAZING PROJECTS | WinDooR PL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="header.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinDooR PL | Aluminium windows, doors and glass walls</title>
+  <meta name="description" content="Made-to-measure aluminium windows, doors, sliding walls, facades and pergolas, from first survey to installation.">
+  <meta name="theme-color" content="#121a18">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-    <div class="menu-overlay-inner">
-      <nav class="menu-nav">
-        <ul class="menu-list" id="menuList">
-          <li><a href="how-we-working.html" class="menu-link">How are we working</a></li>
-          <li><a href="#" class="menu-link" data-open="products">Products</a></li>
-          <li><a href="partners.html" class="menu-link">Partners</a></li>
-          <li><a href="about-us.html" class="menu-link">About Us</a></li>
-          <li><a href="shipping-and-payment.html" class="menu-link">Shipping and payment</a></li>
-          <li><a href="#contact" class="menu-link">Contact</a></li>
-        </ul>
-        <a href="tel:+421777777777" class="menu-phone">+421 777 777 777</a>
-        <a href="mailto:info@windoorpl.com" class="menu-email">INFO@WINDOORPL.COM</a>
-        <a href="#privacy" class="menu-privacy">Privacy Policy</a>
-        <p class="menu-copy">WinDooR PL 2026</p>
-      </nav>
-    </div>
-  </div>
+  <header class="top" id="top">
+    <a class="logo" href="/" aria-label="WinDooR PL, home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 2h30v30H2zM17 2v30"/><path class="logo__sash" d="M21 6h7v22h-7z"/></svg>
+      <span>WinDooR</span>
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#products">Products</a>
+      <a href="how-we-working.html">How we work</a>
+      <a href="about-us.html">About</a>
+    </nav>
+    <a class="top__phone" href="tel:+380995477147">+380 99 547 71 47</a>
+    <a class="top__cta" href="#contact">Get an estimate</a>
+    <button class="top__menu" type="button" id="menuOpen" aria-haspopup="dialog">Menu</button>
+  </header>
 
-  <div class="products-overlay" id="productsOverlay" aria-hidden="true">
-    <div class="products-overlay-inner">
-      <div class="products-nav products-nav-left">
-        <button type="button" class="products-back" id="productsBack" aria-label="Back">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          <span>Back</span>
-        </button>
-        <ul class="products-categories" id="productsCategories">
-          <li><a href="windows.html" class="products-cat-link products-cat-link-windows"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg></span>Aluminum Windows</a></li>
-          <li><a href="doors.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg></span>Aluminum Doors</a></li>
-          <li><a href="sliding-doors.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="8" height="16"/><rect x="14" y="4" width="8" height="16"/><path d="M10 8h4M10 12h4M10 16h4"/></svg></span>Sliding and Folding Doors</a></li>
-          <li><a href="curtain-walls.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z"/><path d="M3 8h18M3 13h18M3 18h18M8 3v18M13 3v18M18 3v18"/></svg></span>Curtain Walls</a></li>
-          <li><a href="pergolas.html" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18V6l8-3 8 3v12M4 18h16M12 3v15"/></svg></span>Pergolas</a></li>
-          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="6" height="6"/><rect x="13" y="13" width="6" height="6"/><path d="M11 11h2v2h-2z"/></svg></span>Complementary Systems</a></li>
-          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="M8 6v12M16 6v12"/></svg></span>Partitions</a></li>
-          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h2v8H4zM10 8h2v8h-2zM16 8h2v8h-2zM7 8v8M13 8v8"/></svg></span>Railings and Fences</a></li>
-          <li><a href="#" class="products-cat-link"><span class="products-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h4v4H3zM10 6h4v4h-4zM17 6h4v4h-4zM3 14h4v4H3zM10 14h4v4h-4zM17 14h4v4h-4z"/></svg></span>Wall Cladding Systems</a></li>
-        </ul>
-        <a href="#privacy" class="products-privacy">Privacy Policy</a>
-        <p class="products-copy">WinDooR PL 2026</p>
-      </div>
-      <div class="products-nav products-nav-right">
-        <div class="products-service-links">
-          <a href="shipping-and-payment.html">Shipping and payment</a>
-          <a href="#">Installation</a>
-          <a href="#">Warranty and service</a>
-        </div>
-        <div class="products-flags" aria-hidden="true">
-          <span class="products-flag" title="English">🇺🇸</span>
-          <span class="products-flag" title="Poland">🇵🇱</span>
-        </div>
-        <a href="tel:+380995477147" class="products-phone">+380 99 547 71 47</a>
-        <a href="mailto:sales@windoorpl.com" class="products-email">SALES@WINDOORPL.COM</a>
-        <div class="products-social">
-          <a href="#" class="products-social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="#" class="products-social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="#" class="products-social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="hero" id="hero">
-    <header class="site-header site-header-on-hero" id="siteHeader">
-      <div class="header-inner">
-        <div class="header-left">
-          <a href="/" class="header-logo">
-            <span class="header-logo-frame" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="1" y="1" width="38" height="38" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-            </span>
-            <span class="header-logo-text">WinDooR PL</span>
-          </a>
-          <button type="button" class="header-burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
-            <span class="burger-line"></span>
-            <span class="burger-line"></span>
-            <span class="burger-line"></span>
-          </button>
-          <a href="#" class="header-projects" id="openProductsBtn" aria-label="Products">
-            <svg class="header-projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>
-            </svg>
-          </a>
-        </div>
-        <div class="header-contacts">
-          <a href="#contact" class="header-contact">Contact</a>
-          <a href="tel:+421777777777" class="header-contact">+421 777 777 777</a>
-          <a href="mailto:info@windoorpl.com" class="header-contact">INFO@WINDOORPL.COM</a>
-        </div>
-      </div>
-    </header>
-    <div class="hero-inner">
-      <div class="hero-slides">
-        <div class="hero-slide active" data-index="0" style="--bg: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920')"></div>
-        <div class="hero-slide" data-index="1" style="--bg: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920')"></div>
-        <div class="hero-slide" data-index="2" style="--bg: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920')"></div>
-        <div class="hero-slide" data-index="3" style="--bg: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920')"></div>
-        <div class="hero-slide" data-index="4" style="--bg: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920')"></div>
-        <div class="hero-slide" data-index="5" style="--bg: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920')"></div>
-        <div class="hero-slide" data-index="6" style="--bg: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1920')"></div>
-        <div class="hero-slide" data-index="7" style="--bg: url('https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=1920')"></div>
-        <div class="hero-slide" data-index="8" style="--bg: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920')"></div>
-        <div class="hero-slide" data-index="9" style="--bg: url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1920')"></div>
-        <div class="hero-slide" data-index="10" style="--bg: url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1920')"></div>
-        <div class="hero-slide" data-index="11" style="--bg: url('https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=1920')"></div>
-        <div class="hero-slide" data-index="12" style="--bg: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920')"></div>
-      </div>
-      <div class="hero-overlay"></div>
-      <div class="hero-content-box" id="heroContent">
-        <h1 class="hero-title">
-          <span class="line">WE CREATE</span>
-          <span class="line">INDIVIDUAL</span>
-          <span class="line">GLAZING</span>
-          <span class="line">PROJECTS OF</span>
-          <span class="line">ANY LEVEL OF</span>
-          <span class="line">DIFFICULTY</span>
-        </h1>
-        <p class="hero-subtitle">We carefully consider your vision, bringing even the boldest interior ideas to life with precision and creativity.</p>
-        <a href="#contact" class="hero-cta">
-          <span class="hero-cta-text">LET'S DISCUSS</span>
-          <span class="hero-cta-circle" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 30l12-12M30 18v6M30 18h-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-      </div>
-      <div class="hero-decor" id="heroDecor" aria-hidden="true">
-        <span class="decor-brand">
-          <span class="decor-char" style="--i:0">W</span><span class="decor-char" style="--i:1">i</span><span class="decor-char" style="--i:2">n</span><span class="decor-char" style="--i:3">D</span><span class="decor-char" style="--i:4">o</span><span class="decor-char" style="--i:5">o</span><span class="decor-char" style="--i:6">R</span>
-        </span>
-      </div>
-    </div>
-    <div class="hero-header">
-      <ul class="nav-numbers" id="navNumbers" role="tablist">
-        <li><button type="button" class="nav-num active" data-index="0" aria-selected="true">01</button></li>
-        <li><button type="button" class="nav-num" data-index="1">02</button></li>
-        <li><button type="button" class="nav-num" data-index="2">03</button></li>
-        <li><button type="button" class="nav-num" data-index="3">04</button></li>
-        <li><button type="button" class="nav-num" data-index="4">05</button></li>
-        <li><button type="button" class="nav-num" data-index="5">06</button></li>
-        <li><button type="button" class="nav-num" data-index="6">07</button></li>
-        <li><button type="button" class="nav-num" data-index="7">08</button></li>
-        <li><button type="button" class="nav-num" data-index="8">09</button></li>
-        <li><button type="button" class="nav-num" data-index="9">10</button></li>
-        <li><button type="button" class="nav-num" data-index="10">11</button></li>
-        <li><button type="button" class="nav-num" data-index="11">12</button></li>
-        <li><button type="button" class="nav-num" data-index="12">13</button></li>
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button class="menu__close" type="button" id="menuClose">Close</button>
+    <div class="menu__cols">
+      <ul class="menu__big">
+        <li><a href="windows.html">Windows</a></li>
+        <li><a href="doors.html">Doors</a></li>
+        <li><a href="sliding-doors.html">Sliding and folding</a></li>
+        <li><a href="curtain-walls.html">Curtain walls</a></li>
+        <li><a href="pergolas.html">Pergolas</a></li>
+      </ul>
+      <ul class="menu__small">
+        <li><a href="how-we-working.html">How we work</a></li>
+        <li><a href="about-us.html">About</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="shipping-and-payment.html">Shipping and payment</a></li>
+        <li><a href="#contact">Get an estimate</a></li>
+        <li><a href="tel:+380995477147">+380 99 547 71 47</a></li>
       </ul>
     </div>
-    <a href="#product-range" class="hero-scroll-hint" aria-label="Scroll to content">
-      <span>SCROLL DOWN</span>
-      <span class="scroll-arrow" aria-hidden="true"></span>
-    </a>
-  </section>
+  </dialog>
 
-  <section class="product-range" id="product-range">
-    <div class="product-range-inner">
-      <header class="product-range-header">
-        <h2 class="product-range-title">PRODUCT RANGE</h2>
-        <p class="product-range-subtitle">WinDooR PL — manufacturer of windows, doors, sliding and folding systems, curtain walls and pergolas</p>
+  <main id="main">
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero__slides" id="slides" aria-hidden="true">
+        <div class="slide is-active" style="--photo: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=70&amp;w=2000')">
+          <div class="slide__photo"></div>
+          <div class="slide__word">WINDOOR</div>
+        </div>
+        <div class="slide" style="--photo: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;q=70&amp;w=2000')">
+          <div class="slide__photo"></div>
+          <div class="slide__word">WINDOOR</div>
+        </div>
+        <div class="slide" style="--photo: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;q=70&amp;w=2000')">
+          <div class="slide__photo"></div>
+          <div class="slide__word">WINDOOR</div>
+        </div>
+        <div class="slide" style="--photo: url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;q=70&amp;w=2000')">
+          <div class="slide__photo"></div>
+          <div class="slide__word">WINDOOR</div>
+        </div>
+        <div class="slide" style="--photo: url('https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&amp;fit=crop&amp;q=70&amp;w=2000')">
+          <div class="slide__photo"></div>
+          <div class="slide__word">WINDOOR</div>
+        </div>
+      </div>
+      <div class="hero__text">
+        <h1>Open the wall.<br>Keep the warmth.</h1>
+        <p>Aluminium windows, doors and glass walls, measured, made and fitted for one building at a time: yours.</p>
+        <a class="button" href="#contact">Get an estimate<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="hero__bar">
+        <button type="button" class="hero__pause" id="slidePause" aria-label="Pause slideshow"></button>
+        <div class="hero__ticks" id="slideTicks"></div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <header class="head">
+        <h2>What we make</h2>
+        <p>Five families of aluminium systems. Most houses end up using two or three of them together.</p>
       </header>
-      <div class="product-range-grid" id="productRangeGrid">
-        <a href="windows.html" class="product-range-card">
-          <span class="product-range-card-bg" style="--img: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600')"></span>
-          <span class="product-range-card-label">Windows</span>
-        </a>
-        <a href="doors.html" class="product-range-card">
-          <span class="product-range-card-bg" style="--img: url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600')"></span>
-          <span class="product-range-card-label">Doors</span>
-        </a>
-        <a href="sliding-doors.html" class="product-range-card">
-          <span class="product-range-card-bg" style="--img: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600')"></span>
-          <span class="product-range-card-label">Sliding and folding Doors</span>
-        </a>
-        <a href="curtain-walls.html" class="product-range-card">
-          <span class="product-range-card-bg" style="--img: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600')"></span>
-          <span class="product-range-card-label">Curtain Walls</span>
-        </a>
-        <a href="pergolas.html" class="product-range-card">
-          <span class="product-range-card-bg" style="--img: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600')"></span>
-          <span class="product-range-card-label">Pergolas</span>
-        </a>
-        <a href="#" class="product-range-card product-range-more" aria-label="More products">
-          <span class="product-range-more-text">MORE</span>
-          <span class="product-range-more-icon" aria-hidden="true">
-            <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="28" cy="28" r="27"/><path d="M22 28h10m-4-4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+      <ul class="products__list">
+        <li class="product">
+          <a href="windows.html">
+            <span class="product__photo"><img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="White house with dark aluminium window frames" loading="lazy" decoding="async"></span>
+            <span class="product__name">Windows<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <span class="product__note">Fixed, tilt-and-turn and corner units with slim frames.</span>
+          </a>
+        </li>
+        <li class="product">
+          <a href="doors.html">
+            <span class="product__photo"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Lit entrance with a tall timber door" loading="lazy" decoding="async"></span>
+            <span class="product__name">Doors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <span class="product__note">Entrance and pivot doors sized to the opening, not the catalogue.</span>
+          </a>
+        </li>
+        <li class="product">
+          <a href="sliding-doors.html">
+            <span class="product__photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Living room open to a terrace through a sliding glass wall" loading="lazy" decoding="async"></span>
+            <span class="product__name">Sliding and folding<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <span class="product__note">Whole walls that move aside for the terrace.</span>
+          </a>
+        </li>
+        <li class="product">
+          <a href="curtain-walls.html">
+            <span class="product__photo"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Glass office facade seen from below" loading="lazy" decoding="async"></span>
+            <span class="product__name">Curtain walls<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <span class="product__note">Glass facades for offices, showrooms and lobbies.</span>
+          </a>
+        </li>
+        <li class="product">
+          <a href="pergolas.html">
+            <span class="product__photo"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="House with a covered terrace beside a pool" loading="lazy" decoding="async"></span>
+            <span class="product__name">Pergolas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <span class="product__note">Covered outdoor rooms that share a line with the house.</span>
+          </a>
+        </li>
+      </ul>
+      <div class="stock" id="stock" hidden>
+        <h3>In the catalogue now</h3>
+        <ul id="stockList"></ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="what-we-do cursor-light-bg" id="what-we-do">
-    <div class="what-we-do-inner">
-      <div class="what-we-do-content">
-        <span class="what-we-do-bg" aria-hidden="true">WHAT WE DO</span>
-        <p class="what-we-do-lead">WinDooR specializes in the production, delivery, and installation of glass structures, crafted according to individual customer plans, for projects of any level of complexity.</p>
-        <p class="what-we-do-text">Swift, high-quality, and efficient turnkey glazing—discover why architects and contractors trust WinDooR for executing even the most ambitious design concepts.</p>
-        <p class="what-we-do-cta">Discover the world of translucent structures premium class with WinDooR!</p>
+    <section class="section-cut" id="inside">
+      <header class="head">
+        <h2>What is inside the frame</h2>
+        <p>From across the room a good window is just a thin dark line. Cut it open and four parts do the work.</p>
+      </header>
+      <div class="cut">
+        <svg class="cut__drawing" viewBox="0 0 560 520" role="img" aria-label="Cross-section of a triple-glazed aluminium window">
+          <g data-part="glass" class="part">
+            <rect x="196" y="20" width="16" height="330"/><rect x="272" y="20" width="16" height="330"/><rect x="348" y="20" width="16" height="330"/>
+          </g>
+          <g data-part="gas" class="part">
+            <rect x="212" y="20" width="60" height="300"/><rect x="288" y="20" width="60" height="300"/>
+          </g>
+          <g data-part="spacer" class="part">
+            <rect x="212" y="320" width="60" height="22"/><rect x="288" y="320" width="60" height="22"/>
+          </g>
+          <g class="cut__metal">
+            <path d="M120 300h64v62h26v128h-90z"/><path d="M376 300h64v190h-90V362h26z"/>
+            <path class="cut__void" d="M136 316h32v58h26v100h-58z"/><path class="cut__void" d="M392 316h32v158h-58V374h26z"/>
+          </g>
+          <g data-part="break" class="part">
+            <rect x="210" y="384" width="140" height="22"/><rect x="210" y="446" width="140" height="22"/>
+          </g>
+          <g class="cut__sides"><text x="60" y="190" text-anchor="middle">Outside</text><text x="500" y="190" text-anchor="middle">Inside</text></g>
+        </svg>
+        <ol class="cut__list">
+          <li><button type="button" data-for="glass" aria-pressed="true"><strong>Three panes</strong><span>A thin metallic coating reflects room heat back inside.</span></button></li>
+          <li><button type="button" data-for="gas" aria-pressed="false"><strong>Argon between them</strong><span>It conducts less heat than air, so the gap insulates better.</span></button></li>
+          <li><button type="button" data-for="spacer" aria-pressed="false"><strong>Warm-edge spacer</strong><span>Keeps the panes apart without chilling the edge, where condensation starts.</span></button></li>
+          <li><button type="button" data-for="break" aria-pressed="false"><strong>Thermal break</strong><span>Plastic strips separate the outer and inner aluminium, so the cold stops there.</span></button></li>
+        </ol>
       </div>
-      <div class="what-we-do-visual">
-        <p class="what-we-do-more"><a href="how-we-working.html">Discover more about WinDooR's activities and explore how we transform ideas into exceptional glass solutions.</a></p>
-        <div class="what-we-do-image-wrap">
-          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900" alt="Production and quality control at WinDooR" class="what-we-do-image">
+    </section>
+
+    <section class="concepts" id="concepts">
+      <header class="head head--row">
+        <div>
+          <h2>Ideas to start from</h2>
+          <p>Reference buildings, not a list of our finished jobs. Pick one that feels close and tell us what you would change.</p>
         </div>
-        <p class="what-we-do-quote">We are wholeheartedly and profoundly confident in our ability to offer each client a truly unique and personalized service.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="projects-map">
-    <div class="projects-map-inner">
-      <div class="projects-map-layer projects-map-world" aria-hidden="true"></div>
-      <div class="projects-map-layer projects-map-rings" aria-hidden="true"></div>
-      <div class="projects-map-layer projects-map-markers" aria-hidden="true">
-        <span class="projects-map-marker m1"></span>
-        <span class="projects-map-marker m2"></span>
-        <span class="projects-map-marker m3"></span>
-        <span class="projects-map-marker m4"></span>
-        <span class="projects-map-marker m5"></span>
-        <span class="projects-map-marker m6"></span>
-        <span class="projects-map-marker m7"></span>
-        <span class="projects-map-marker m8"></span>
-        <span class="projects-map-marker m9"></span>
-        <span class="projects-map-marker m10"></span>
-      </div>
-      <div class="projects-map-content">
-        <p class="projects-map-subtitle">IMPLEMENTED PROJECTS</p>
-        <p class="projects-map-title">100+</p>
-        <p class="projects-map-footer">AROUND THE WORLD</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-contact" id="contact">
-    <div class="contact-discuss-inner">
-      <div class="contact-discuss-header">
-        <h2 class="contact-discuss-title">DISCUSS PROJECT?</h2>
-        <span class="contact-discuss-bg contact-discuss-bg-left" aria-hidden="true">LET'S DISCUSS</span>
-        <span class="contact-discuss-bg contact-discuss-bg-right" aria-hidden="true">PROJECT?</span>
-        <p class="contact-discuss-lead">Tell us about your project, by filling out the form or contact in any convenient way:</p>
-      </div>
-      <form class="contact-form contact-form-dark" action="#" method="post">
-        <div class="contact-form-grid">
-          <div class="contact-form-col">
-            <input type="text" name="name" placeholder="YOUR NAME" required>
-            <input type="tel" name="phone" placeholder="PHONE NUMBER">
-            <input type="email" name="email" placeholder="E-MAIL" required>
-          </div>
-          <div class="contact-form-col">
-            <button type="button" class="contact-attach-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              ATTACH FILE(S)
-            </button>
-            <input type="text" name="location" placeholder="LOCATION">
-            <textarea name="comment" placeholder="COMMENT" rows="4"></textarea>
-          </div>
+        <div class="concepts__nav">
+          <button type="button" id="conceptPrev" aria-label="Previous ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <button type="button" id="conceptNext" aria-label="Next ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         </div>
-        <p class="form-privacy">BY SENDING THE FORM YOU AGREE WITH <a href="#privacy">PRIVACY POLICY</a></p>
-        <button type="submit" class="btn-submit">Submit form</button>
+      </header>
+      <ul class="concepts__track" id="conceptTrack" tabindex="0" aria-label="Reference buildings">
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Two-storey house at dusk with lit windows" loading="lazy" decoding="async">
+            <figcaption><strong>House under the tree</strong><span>Sliding wall, fixed upper glazing</span></figcaption>
+          </figure>
+        </li>
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Timber-clad house with a tall glazed entrance" loading="lazy" decoding="async">
+            <figcaption><strong>Cedar entrance</strong><span>Double-height entrance screen</span></figcaption>
+          </figure>
+        </li>
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Terrace and pool beside a glazed ground floor" loading="lazy" decoding="async">
+            <figcaption><strong>Pool terrace</strong><span>Floor-to-ceiling glazing, glass balustrade</span></figcaption>
+          </figure>
+        </li>
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Bright living room with tall windows and an open staircase" loading="lazy" decoding="async">
+            <figcaption><strong>Stair hall</strong><span>Vertical glazing with deep mullions</span></figcaption>
+          </figure>
+        </li>
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1600047509358-9dc75507daeb?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Modern house seen from the street" loading="lazy" decoding="async">
+            <figcaption><strong>Street elevation</strong><span>Corner windows, entrance door</span></figcaption>
+          </figure>
+        </li>
+        <li class="concept">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=70&amp;w=900" srcset="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=70&amp;w=600 600w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=70&amp;w=900 900w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w" sizes="(max-width: 760px) 92vw, 45vw" alt="Office towers with glass facades" loading="lazy" decoding="async">
+            <figcaption><strong>Office tower</strong><span>Unitised curtain wall</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact__intro">
+        <h2>Tell us about the opening</h2>
+        <p>Three short steps. Rough answers are fine, we check every size on site before anything is made.</p>
+        <p class="contact__direct"><a href="tel:+380995477147">+380 99 547 71 47</a><a href="mailto:info@windoorpl.com">info@windoorpl.com</a></p>
+      </div>
+      <form class="form" id="estimate" novalidate>
+        <p class="form__progress" id="formProgress" aria-live="polite">Step 1 of 3</p>
+        <div class="form__bar" aria-hidden="true"><i id="formBar"></i></div>
+
+        <fieldset class="step" data-step>
+          <legend tabindex="-1">What are you building?</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="building" value="House" required><span>House</span></label>
+            <label class="option"><input type="radio" name="building" value="Apartment building" required><span>Apartment building</span></label>
+            <label class="option"><input type="radio" name="building" value="Office or shop" required><span>Office or shop</span></label>
+            <label class="option"><input type="radio" name="building" value="Something else" required><span>Something else</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step hidden>
+          <legend tabindex="-1">What do you need, and when?</legend>
+          <div class="options">
+            <label class="option"><input type="checkbox" name="need" value="Windows"><span>Windows</span></label>
+            <label class="option"><input type="checkbox" name="need" value="Doors"><span>Doors</span></label>
+            <label class="option"><input type="checkbox" name="need" value="Sliding or folding wall"><span>Sliding or folding wall</span></label>
+            <label class="option"><input type="checkbox" name="need" value="Facade"><span>Facade</span></label>
+            <label class="option"><input type="checkbox" name="need" value="Pergola"><span>Pergola</span></label>
+            <label class="option"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+          <label class="field"><span>Timing</span>
+            <select name="timing"><option>Within 3 months</option><option>In 3 to 6 months</option><option>In 6 to 12 months</option><option selected>Still planning</option></select>
+          </label>
+        </fieldset>
+
+        <fieldset class="step" data-step hidden>
+          <legend tabindex="-1">Where do we send the estimate?</legend>
+          <div class="fields">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="200" required></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+            <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+            <label class="field"><span>Town (optional)</span><input name="location" autocomplete="address-level2" maxlength="120"></label>
+          </div>
+          <label class="field"><span>Anything else? (optional)</span><textarea name="comment" rows="3" maxlength="1200"></textarea></label>
+          <p class="form__note">We use these details only to answer this request.</p>
+        </fieldset>
+
+        <p class="form__error" id="formError" role="alert"></p>
+        <div class="form__actions">
+          <button type="button" class="form__back" id="formBack" hidden>Back</button>
+          <button type="submit" class="button" id="formNext">Next</button>
+        </div>
       </form>
-    </div>
-  </section>
+      <div class="form form--done" id="formDone" tabindex="-1" hidden>
+        <h3>Request sent</h3>
+        <p>Thank you. We will reply to <strong id="formDoneEmail"></strong>.</p>
+        <button type="button" class="form__back" id="formAgain">Send another request</button>
+      </div>
+    </section>
+  </main>
 
-  <footer class="site-footer" id="privacy">
-    <div class="footer-inner">
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="how-we-working.html">How are we working</a>
-        <a href="partners.html">Partners</a>
-        <a href="about-us.html">About Us</a>
-        <a href="shipping-and-payment.html">Shipping and payment</a>
-        <a href="#contact">Contacts</a>
-      </nav>
-      <div class="footer-social" aria-hidden="true">
-        <a href="#" class="footer-social-link" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-        <a href="#" class="footer-social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-        <a href="#" class="footer-social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-      </div>
-      <div class="footer-bottom">
-        <a href="#privacy" class="footer-link">Privacy Policy</a>
-        <p class="footer-copy">WinDooR PL 2026</p>
-      </div>
-    </div>
+  <footer class="foot" id="privacy">
+    <nav aria-label="Footer">
+      <a href="how-we-working.html">How we work</a>
+      <a href="about-us.html">About</a>
+      <a href="partners.html">Partners</a>
+      <a href="shipping-and-payment.html">Shipping and payment</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>WinDooR PL, 2026. Demo project. Photos: Unsplash.</p>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="menu.js"></script>
-  <script src="products.js"></script>
-  <script src="main.js"></script>
-  <script>
-    (function () {
-      var grid = document.getElementById('productRangeGrid');
-      if (grid && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-        var cards = grid.querySelectorAll('.product-range-card');
-        gsap.set(cards, { opacity: 0, y: 36 });
-        gsap.to(cards, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: document.getElementById('product-range'), start: 'top 82%', once: true }
-        });
-      }
-    })();
-  </script>
+  <script src="home.js" defer></script>
 </body>
 </html>
