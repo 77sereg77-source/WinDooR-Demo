@@ -1,0 +1,36 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Build and check the whole project
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the way the README says
+        run: |
+          cp .env.example .env
+          docker compose up --build --detach --wait --wait-timeout 180
+
+      - name: Check the site, the form and the admin panel
+        run: sh scripts/smoke-test.sh
+
+      - name: Data survives a restart
+        run: |
+          docker compose down
+          docker compose up --detach --wait --wait-timeout 120
+          sh scripts/smoke-test.sh
+
+      - name: Logs
+        if: always()
+        run: docker compose logs --no-color

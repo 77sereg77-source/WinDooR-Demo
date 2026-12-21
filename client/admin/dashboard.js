@@ -143,7 +143,7 @@
     fetch(API_BASE + '/admin/media', { method: 'POST', body: fd, credentials: 'include' })
       .then(function(r) {
         return r.json().then(function(d) {
-          if (!r.ok) throw new Error(d.error || 'Upload failed');
+          if (!r.ok) throw new Error(d.message || 'Upload failed');
           return d;
         });
       })

@@ -1,4 +1,6 @@
-# Запуск проекта WinDooR PL локально
+# Запуск проекта WinDooR PL без Docker
+
+Проще всего запустить всё одной командой через Docker, см. README.
 
 ## Требования
 
@@ -15,10 +17,11 @@ CREATE USER windoor WITH PASSWORD 'your_password';
 CREATE DATABASE windoor OWNER windoor;
 ```
 
-Или через Docker:
+Или через Docker, из корня проекта (база будет на порту 5433):
 
 ```bash
-docker run -d --name windoor-pg -e POSTGRES_USER=windoor -e POSTGRES_PASSWORD=windoor -e POSTGRES_DB=windoor -p 5432:5432 postgres:15-alpine
+cp .env.example .env
+docker compose up -d postgres
 ```
 
 ## 2. Backend (сервер)
@@ -39,7 +42,7 @@ cp .env.example .env
 ```bash
 npm install
 npx prisma generate
-npx prisma migrate dev --name init
+npm run db:migrate
 npm run db:seed
 ```
 
