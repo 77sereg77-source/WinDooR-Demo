@@ -13,6 +13,8 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
   <header class="top" id="top">
     <a class="logo" href="/" aria-label="WinDooR PL, home">
       <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 2h30v30H2zM17 2v30"/><path class="logo__sash" d="M21 6h7v22h-7z"/></svg>
@@ -132,6 +134,19 @@
       </div>
     </section>
 
+    <section class="craft" id="craft">
+      <div class="craft__ghost" aria-hidden="true">
+        <span data-slide="-0.22">MEASURE</span>
+        <span data-slide="0.22">AND MAKE</span>
+      </div>
+      <div class="craft__body">
+        <h2>Drawn first.<br>Cut once.</h2>
+        <p>Every opening is measured on site and drawn at full detail before a single profile is cut. You see the drawing, change what you want, and sign it off.</p>
+        <a class="craft__link" href="how-we-working.html">See how we work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="craft__photo" data-speed="-0.09"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1400" srcset="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=700 700w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1400 1400w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;q=70&amp;w=2000 2000w" sizes="(max-width: 760px) 100vw, 62vw" alt="Hands marking up an architectural drawing" loading="lazy" decoding="async"></div>
+    </section>
+
     <section class="section-cut" id="inside">
       <header class="head">
         <h2>What is inside the frame</h2>
@@ -218,6 +233,7 @@
     </section>
 
     <section class="contact" id="contact">
+      <span class="contact__ghost" data-slide="-0.2" aria-hidden="true">LET&rsquo;S TALK</span>
       <div class="contact__intro">
         <h2>Tell us about the opening</h2>
         <p>Three short steps. Rough answers are fine, we check every size on site before anything is made.</p>
@@ -289,6 +305,7 @@
     <p>WinDooR PL, 2026. Demo project. Photos: Unsplash.</p>
   </footer>
 
+  <script src="vendor/lenis.min.js" defer></script>
   <script src="home.js" defer></script>
 </body>
 </html>

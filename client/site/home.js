@@ -2,7 +2,7 @@
   'use strict';
 
   var API = '/api/v1';
-  var SLIDE_MS = 7000;
+  var SLIDE_MS = 9000;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -15,6 +15,12 @@
     });
   }
 
+  /* ---------- Smooth scrolling with inertia (mouse wheel only; touch stays native) ---------- */
+  var lenis = null;
+  if (!reduceMotion && typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ lerp: 0.085, anchors: { offset: -76 } });
+  }
+
   /* ---------- Header and menu ---------- */
   var header = $('top');
   function onScroll() { header.classList.toggle('is-solid', window.scrollY > 40); }
@@ -24,14 +30,24 @@
   var menu = $('menu');
   $('menuOpen').addEventListener('click', function () {
     menu.showModal();
+    if (lenis) lenis.stop();
     document.body.classList.add('is-locked');
   });
   $('menuClose').addEventListener('click', function () { menu.close(); });
-  menu.addEventListener('close', function () { document.body.classList.remove('is-locked'); });
+  menu.addEventListener('close', function () {
+    document.body.classList.remove('is-locked');
+    if (lenis) lenis.start();
+  });
   menu.addEventListener('click', function (e) {
-    if (e.target.closest('a')) {
-      document.body.classList.remove('is-locked');
-      menu.close();
+    var link = e.target.closest('a');
+    if (!link) return;
+    document.body.classList.remove('is-locked');
+    menu.close();
+    var hash = link.getAttribute('href');
+    if (lenis && hash.charAt(0) === '#') {
+      e.preventDefault();
+      lenis.start();
+      lenis.scrollTo(hash, { offset: -76 });
     }
   });
 
@@ -44,15 +60,15 @@
   var ticks = [];
   var current = 0;
   var paused = reduceMotion;
+  var glide = null;
 
   hero.style.setProperty('--slide-time', SLIDE_MS + 'ms');
 
   function showSlide(next) {
     if (next === current) return;
-    slides.forEach(function (s) { s.classList.remove('is-leaving', 'is-opening'); });
     slides[current].classList.remove('is-active');
-    slides[current].classList.add('is-leaving');
-    slides[next].classList.add('is-active', 'is-opening');
+    slides[next].classList.add('is-active');
+    glide = { from: slides[current], to: slides[next], start: performance.now() };
     current = next;
     updateTicks();
   }
@@ -76,6 +92,7 @@
   function setupSlides() {
     slides = Array.prototype.slice.call(slidesBox.children);
     current = 0;
+    glide = null;
     ticksBox.textContent = '';
     ticks = slides.map(function (_, i) {
       var b = document.createElement('button');
@@ -87,7 +104,9 @@
       bar.addEventListener('animationend', function () {
         if (!paused && slides.length > 1) showSlide((current + 1) % slides.length);
       });
-      b.appendChild(bar);
+      var num = document.createElement('span');
+      num.textContent = String(i + 1).padStart(2, '0');
+      b.append(num, bar);
       b.addEventListener('click', function () { showSlide(i); });
       ticksBox.appendChild(b);
       return b;
@@ -111,7 +130,6 @@
   pauseBtn.addEventListener('click', function () { setPaused(!paused); });
   setPaused(paused);
   setupSlides();
-  if (!reduceMotion) slides[0].classList.add('is-opening');
 
   // Photos managed in the admin panel replace the built-in ones.
   getJson('/content/hero-slides').then(function (data) {
@@ -275,6 +293,105 @@
     form.hidden = false;
     showStep(0, true);
   });
+
+  /* ---------- Motion loop: layers move at different speeds ---------- */
+  function startMotion() {
+    var panel = document.querySelector('.hero__text');
+    var cursor = $('cursor');
+    var captions = Array.prototype.slice.call(document.querySelectorAll('.product__name'));
+    // speed: vertical shift, slide: horizontal shift, both per pixel of distance from the screen centre
+    var layers = [];
+    function addLayer(el, box, speed, axis) { layers.push({ el: el, box: box, speed: speed, axis: axis, top: 0, height: 0 }); }
+    document.querySelectorAll('[data-speed]').forEach(function (el) { addLayer(el, el, parseFloat(el.dataset.speed), 'y'); });
+    document.querySelectorAll('[data-slide]').forEach(function (el) { addLayer(el, el.closest('section'), parseFloat(el.dataset.slide), 'x'); });
+    if (window.innerWidth > 760) {
+      document.querySelectorAll('.product').forEach(function (el, i) { addLayer(el, el, i % 2 ? 0.1 : 0.03, 'y'); });
+      captions.forEach(function (el) {
+        addLayer(el, el, 0.06, 'y');
+        addLayer(el.nextElementSibling, el, 0.06, 'y');
+      });
+    }
+
+    // Positions are read once and after layout changes, never inside the loop.
+    function measure() {
+      layers.forEach(function (l) {
+        var top = 0;
+        for (var n = l.box; n; n = n.offsetParent) top += n.offsetTop;
+        l.top = top;
+        l.height = l.box.offsetHeight;
+      });
+      heroHeight = hero.offsetHeight;
+      viewH = window.innerHeight;
+    }
+    var heroHeight = 0;
+    var viewH = 0;
+    measure();
+    new ResizeObserver(measure).observe(document.body);
+    window.addEventListener('resize', measure);
+
+    var mouse = { x: 0, y: 0, px: 0, py: 0 };
+    var eased = { x: 0, y: 0, px: 0, py: 0 };
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer) {
+      window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX / window.innerWidth - 0.5;
+        mouse.y = e.clientY / viewH - 0.5;
+        mouse.px = e.clientX;
+        mouse.py = e.clientY;
+        if (!cursor.classList.contains('is-on')) { eased.px = mouse.px; eased.py = mouse.py; }
+        cursor.classList.add('is-on');
+        cursor.classList.toggle('is-link', !!e.target.closest('a, button, label, input, select, textarea'));
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { cursor.classList.remove('is-on'); });
+    }
+
+    function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+    function moveWord(slide, x, y) {
+      slide.lastElementChild.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+    }
+
+    function frame(now) {
+      if (lenis) lenis.raf(now);
+      var scroll = window.scrollY;
+      eased.x += (mouse.x - eased.x) * 0.05;
+      eased.y += (mouse.y - eased.y) * 0.05;
+
+      if (scroll < heroHeight) {
+        // Letters never stand still: slow drift, a pull towards the mouse, and a glide on every new photo.
+        var x = (Math.sin(now / 2600) * 12 - eased.x * 48) * Math.min(window.innerWidth / 1200, 1.3);
+        var y = Math.cos(now / 3400) * 5 - eased.y * 22;
+        var shift = 0;
+        if (glide) {
+          var t = Math.min((now - glide.start) / 1600, 1);
+          shift = 110 * (1 - easeOut(Math.max(t, 0)));
+          moveWord(glide.from, x - 110 + shift, y);
+          if (t === 1) glide = null;
+        }
+        if (slides[current]) {
+          moveWord(slides[current], x + shift, y);
+          var photoY = 'translate3d(0,' + (scroll * 0.32).toFixed(2) + 'px,0)';
+          slides.forEach(function (s) { s.firstElementChild.style.transform = photoY; });
+        }
+        panel.style.transform = 'translate3d(0,' + (scroll * -0.14).toFixed(2) + 'px,0)';
+      }
+
+      layers.forEach(function (l) {
+        var fromCentre = l.top + l.height / 2 - scroll - viewH / 2;
+        if (Math.abs(fromCentre) > viewH + l.height / 2) return;
+        var d = (fromCentre * l.speed).toFixed(2) + 'px';
+        l.el.style.translate = l.axis === 'x' ? d + ' 0' : '0 ' + d;
+      });
+
+      if (finePointer) {
+        eased.px += (mouse.px - eased.px) * 0.18;
+        eased.py += (mouse.py - eased.py) * 0.18;
+        cursor.style.transform = 'translate3d(' + eased.px.toFixed(1) + 'px,' + eased.py.toFixed(1) + 'px,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduceMotion) startMotion();
 
   /* ---------- Reveal on scroll ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
