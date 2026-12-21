@@ -9,22 +9,11 @@ const { randomBytes } = require('crypto');
 const prisma = new PrismaClient();
 
 const defaultSlideUrls = [
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920',
-  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920',
-  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920',
-  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920',
-  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920',
-  'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=1920',
-  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920',
-  'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1920',
-  'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920',
-  'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1920',
-  'https://images.unsplash.com/photo-1600047509358-9dc75507daeb?w=1920',
-  'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920',
-  'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1920',
-  'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1920',
-  'https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=1920',
-  'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=70&w=2000',
+  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=70&w=2000',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=70&w=2000',
+  'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&q=70&w=2000',
+  'https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&q=70&w=2000',
 ];
 
 function generateId() {

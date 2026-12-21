@@ -10,7 +10,7 @@ function validate(schema, source = 'body') {
       if (source === 'body') req.body = result.data;
       return next();
     }
-    const first = result.error.errors[0];
+    const first = result.error.issues[0];
     const message = first?.message || 'Validation failed';
     const details = result.error.flatten();
     next(new ApiError(400, message, details));
