@@ -18,8 +18,13 @@ function hasClient(dir) {
 }
 const rootDir = candidates.find(hasClient) || serverDir;
 
+const env = process.env.NODE_ENV || 'development';
+
 module.exports = {
-  env: process.env.NODE_ENV || 'development',
+  env,
+  // Secure cookies and forced HTTPS. Safari refuses both on http://localhost,
+  // so a production build running locally turns them off with HTTPS_ONLY=false.
+  httpsOnly: process.env.HTTPS_ONLY ? process.env.HTTPS_ONLY === 'true' : env === 'production',
   port: parseInt(process.env.PORT, 10) || 3000,
   rootDir,
   client: {

@@ -121,7 +121,7 @@
     if (search) params.push('search=' + encodeURIComponent(search.trim()));
     if (sort) params.push('sort=' + encodeURIComponent(sort));
     var query = params.length ? '?' + params.join('&') : '';
-    api('/contact' + query).then(function (d) {
+    api('/admin/requests' + query).then(function (d) {
       renderRequests(d.requests);
       updateNewCount(d.requests);
     });

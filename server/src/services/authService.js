@@ -8,7 +8,7 @@ const { ApiError } = require('../utils/ApiError');
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: config.env === 'production',
+  secure: config.httpsOnly,
   sameSite: 'lax',
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: '/',

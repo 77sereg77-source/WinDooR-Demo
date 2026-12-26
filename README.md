@@ -21,80 +21,57 @@ Production-ready структура: **client** (frontend) и **server** (backen
 │   ├── prisma/             # schema, migrations, seed
 │   └── uploads/            # создаётся при первом запуске
 ├── docker-compose.yml      # PostgreSQL + server
+├── docker-compose.dev.yml  # то же с живым обновлением кода
+├── scripts/smoke-test.sh   # проверка запущенного проекта
 ├── .env.example
 └── README.md
 ```
 
-## Требования
+## Запуск одной командой (Docker)
 
-- Node.js 20+
-- PostgreSQL 15+ (или Docker)
-
-## Запуск локально (без Docker)
-
-### 1. База данных
-
-Создайте БД и пользователя PostgreSQL, например:
+Нужен только Docker (Docker Desktop, Colima или другой).
 
 ```bash
-createdb windoor
-# или: psql -c "CREATE USER windoor WITH PASSWORD 'windoor'; CREATE DATABASE windoor OWNER windoor;"
+cp .env.example .env
+docker compose up --build
 ```
 
-### 2. Backend
+- Сайт: http://localhost:3000
+- Админка: http://localhost:3000/admin/ (логин и пароль: `ADMIN_EMAIL` и `ADMIN_PASSWORD` из `.env`)
+- Документация API: http://localhost:3000/docs/
 
-**Важно:** запускайте команды из папки, где лежат и `client/`, и `server/` (корень проекта). Сервер можно запускать из корня: `node server/src/server.js` или из `server/`: `npm run dev` — корень проекта определяется автоматически.
+База, миграции, администратор и начальные слайды создаются сами. Заявки и загруженные фото хранятся в томах Docker и не пропадают после перезапуска.
+
+| Что сделать | Команда |
+|---|---|
+| Остановить | `docker compose down` |
+| Посмотреть логи | `docker compose logs -f server` |
+| Проверить, что всё работает | `sh scripts/smoke-test.sh` |
+| Удалить и базу, и фото | `docker compose down --volumes` |
+
+### Разработка в Docker
+
+Изменения в `client/` видны после обновления страницы, при изменениях в `server/src/` сервер перезапускается сам:
 
 ```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+## Запуск сервера без Docker
+
+Нужен Node.js 20+. База при этом может остаться в Docker:
+
+```bash
+cp .env.example .env
+docker compose up -d postgres
+
 cd server
 cp .env.example .env
-```
-
-В `.env` укажите:
-
-- `DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/windoor`
-- `JWT_SECRET` — случайная строка (например: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`)
-- при необходимости `ADMIN_EMAIL`, `ADMIN_PASSWORD`
-
-```bash
 npm install
 npx prisma generate
-npx prisma migrate dev --name init
+npm run db:migrate
 npm run db:seed
 npm run dev
-```
-
-Сервер: **http://localhost:3000**
-
-- Сайт: http://localhost:3000/
-- Админка: http://localhost:3000/admin/
-- API: http://localhost:3000/api/v1/...
-
-Первый вход в админку: логин/пароль из `ADMIN_EMAIL` / `ADMIN_PASSWORD` (после seed по умолчанию `admin@windoorpl.com` / `admin`).
-
-## Запуск через Docker
-
-```bash
-cp .env.example .env
-# В .env задайте JWT_SECRET (обязательно), при необходимости POSTGRES_* и PORT
-
-docker-compose up -d postgres
-# Дождитесь старта БД, затем:
-
-cd server
-cp .env.example .env
-# В server/.env укажите DATABASE_URL=postgresql://windoor:windoor@localhost:5432/windoor (или из .env)
-npx prisma migrate deploy
-npm run db:seed
-cd ..
-docker-compose up -d server
-```
-
-Или поднять только PostgreSQL и запускать сервер локально:
-
-```bash
-docker-compose up -d postgres
-cd server && npm run dev
 ```
 
 ## API (версия v1)

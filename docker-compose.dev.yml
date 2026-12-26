@@ -1,0 +1,10 @@
+# Development: your files are used directly, so edits appear without a rebuild.
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  server:
+    environment:
+      LOG_LEVEL: debug
+    volumes:
+      - ./client:/app/client:ro
+      - ./server/src:/app/src:ro
+    command: ["node", "--watch", "src/server.js"]

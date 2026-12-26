@@ -25,10 +25,11 @@ app.use(helmet({
       imgSrc: ["'self'", "data:", "https:"],
       connectSrc: ["'self'"],
       // Safari applies this to http://localhost too and then loads no CSS or JS,
-      // so it is only sent in production, where the site runs over HTTPS.
-      upgradeInsecureRequests: config.env === 'production' ? [] : null,
+      // so it is only sent where the site runs over HTTPS.
+      upgradeInsecureRequests: config.httpsOnly ? [] : null,
     },
   },
+  strictTransportSecurity: config.httpsOnly,
 }));
 app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
